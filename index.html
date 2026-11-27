@@ -1,1064 +1,608 @@
-<!doctype html>
-<html lang="en" data-theme="light">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#244b5a">
-  <meta name="description" content="Crescent SNEC campus movement register">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Crescent SNEC">
-  <title>Crescent SNEC · Movement Register</title>
-  <link rel="icon" type="image/png" href="https://i.postimg.cc/dQNpbgBh/SNEC-Logo-(2).png">
-  <link rel="apple-touch-icon" href="https://i.postimg.cc/dQNpbgBh/SNEC-Logo-(2).png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root{color-scheme:light;--bg:#f4f3ec;--surface:#fffefa;--surface-2:#f8f7f1;--ink:#1e3037;--muted:#65767a;--line:#e2e5df;--line-strong:#cbd5d2;--accent:#244b5a;--accent-2:#356575;--accent-soft:#e7eff0;--gold:#a77d37;--gold-soft:#f5efdf;--green:#41725a;--green-soft:#e8f1eb;--red:#a84e45;--red-soft:#f7eae7;--shadow:0 12px 38px -28px rgba(30,48,55,.34);--shadow-lg:0 28px 80px -36px rgba(19,43,51,.42);--radius:18px;--radius-sm:12px;--sans:'DM Sans',system-ui,sans-serif;--serif:'DM Serif Display',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
-    [data-theme="dark"]{color-scheme:dark;--bg:#141d20;--surface:#1d292d;--surface-2:#222f33;--ink:#eaf0ed;--muted:#adbbb7;--line:#304044;--line-strong:#43565a;--accent:#8caeb7;--accent-2:#a9c5cb;--accent-soft:#263b41;--gold:#d4b674;--gold-soft:#383426;--green:#89b99a;--green-soft:#26382d;--red:#e18b7e;--red-soft:#3c2928;--shadow:0 12px 38px -28px rgba(0,0,0,.7);--shadow-lg:0 28px 80px -36px rgba(0,0,0,.82)}
-    *,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0,rgba(174,151,99,.09),transparent 35%),linear-gradient(180deg,var(--bg),var(--bg));color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button{color:inherit}a{color:inherit}::selection{background:var(--accent);color:white}:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:3px}body,button,input,select,textarea{transition:background-color .18s ease,color .18s ease,border-color .18s ease}
-    .mono{font-family:var(--mono)}.serif{font-family:var(--serif)}.muted{color:var(--muted)}.eyebrow{font:600 10px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 15px;border:1px solid var(--line-strong);border-radius:11px;background:var(--surface);color:var(--ink);font-weight:650;font-size:13px;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s,border-color .15s,box-shadow .15s;white-space:nowrap}.btn[hidden]{display:none}.btn:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow)}.btn:active{transform:translateY(0)}.btn:disabled{opacity:.52;cursor:not-allowed;transform:none;box-shadow:none}.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent-2);border-color:var(--accent-2)}[data-theme="dark"] .btn-primary{color:#152126}.btn-soft{background:var(--accent-soft);border-color:transparent;color:var(--accent)}.btn-danger{color:var(--red);background:var(--surface);border-color:color-mix(in srgb,var(--red) 35%,var(--line))}.btn-danger:hover{background:var(--red-soft);border-color:var(--red)}.btn-quiet{background:transparent;border-color:transparent;color:var(--muted)}.btn-quiet:hover{background:var(--surface-2);border-color:var(--line);color:var(--ink)}.btn-sm{min-height:33px;padding:6px 10px;font-size:12px}.btn-block{width:100%}.icon-btn{width:40px;height:40px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;cursor:pointer}.icon-btn:hover{border-color:var(--accent);color:var(--accent)}.icon{width:18px;height:18px;display:inline-block;vertical-align:middle;flex:none}
-    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.panel{padding:20px}.section-title{font:20px/1.2 var(--serif);margin:0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.section-subtitle{margin:5px 0 0;color:var(--muted);font-size:12px}
-    .field{display:grid;gap:7px;margin-bottom:16px}.field label{font-size:12px;font-weight:650;color:var(--ink)}    .field input,.field select,.field textarea,.control{width:100%;min-width:0;min-height:43px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:11px;background:var(--surface-2);color:var(--ink);outline:none}.field textarea{min-height:84px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus,.control:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.field input:disabled{opacity:.68}.field-hint{margin-top:-3px;font-size:11px;color:var(--muted)}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;min-width:0}.form-grid>*{min-width:0}.form-grid .span-2{grid-column:1/-1}.checkline{display:flex;align-items:center;gap:9px;margin:6px 0 17px;color:var(--ink);font-size:13px;cursor:pointer}.checkline input{width:16px;height:16px;accent-color:var(--accent)}
-    .badge{display:inline-flex;align-items:center;gap:5px;width:max-content;padding:4px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);font:600 10px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.status-Pending{background:var(--gold-soft);color:var(--gold)}.status-Approved,.status-Completed,.status-Active{background:var(--green-soft);color:var(--green)}.status-Rejected,.status-Inactive{background:var(--red-soft);color:var(--red)}.role-admin{background:var(--accent-soft);color:var(--accent)}.role-staff{background:var(--gold-soft);color:var(--gold)}.role-student{background:var(--green-soft);color:var(--green)}.role-gatekeeper{background:var(--accent-soft);color:var(--accent)}.category{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
-    .pass-qr-layout{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}.pass-qr-layout p{margin:6px 0 0;color:var(--muted);font-size:12px}.pass-qr-image{display:block;width:190px;height:190px;padding:8px;border-radius:12px;background:#fff;image-rendering:pixelated}.pass-code{display:grid;gap:4px;margin-top:12px}.pass-code code{max-width:100%;overflow-wrap:anywhere;color:var(--ink);font:11px/1.5 var(--mono);user-select:all}.gate-scan-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.8fr);gap:18px;margin-top:15px}.gate-camera{overflow:hidden;min-height:180px;display:grid;place-items:center;border:1px dashed var(--line-strong);border-radius:14px;background:var(--surface-2)}.gate-camera video{display:block;width:100%;max-height:300px;object-fit:cover}.gate-camera-hint{padding:18px;color:var(--muted);text-align:center;font-size:12px}.gate-scan-status{min-height:20px;margin:9px 0;color:var(--muted);font-size:12px}.gate-scan-result{min-height:150px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}.gate-pass-verified{display:grid;gap:10px}.gate-pass-verified h3{margin:0;font:22px/1.2 var(--serif)}.gate-pass-verified p{margin:0;color:var(--muted);font-size:12px}.gate-pass-verified .status-details{margin-top:5px}.gate-error{color:var(--red);font-weight:650}.gate-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-    .toast-wrap{position:fixed;right:20px;top:20px;z-index:1000;display:grid;gap:9px;max-width:min(400px,calc(100vw - 32px))}.toast{padding:13px 15px;border-radius:13px;background:var(--ink);color:var(--surface);box-shadow:var(--shadow-lg);font-size:13px;animation:toastIn .2s ease}.toast-success{background:var(--green);color:white}.toast-error{background:var(--red);color:white}@keyframes toastIn{from{opacity:0;transform:translateY(-7px)}}
-    .offline{display:none;position:fixed;z-index:1100;top:0;left:0;right:0;padding:9px;text-align:center;background:var(--red);color:#fff;font-size:12px;font-weight:700}.offline.show{display:block}
-    .loading{display:grid;gap:12px}.skeleton{height:80px;border-radius:14px;background:linear-gradient(100deg,var(--surface-2) 20%,var(--line) 45%,var(--surface-2) 70%);background-size:200% 100%;animation:shimmer 1.2s infinite}@keyframes shimmer{to{background-position:-200% 0}}.spinner{width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-    .login-page{min-height:100vh;display:grid;place-items:center;padding:24px}.login-shell{width:min(980px,100%);min-height:540px;display:grid;grid-template-columns:1.04fr .96fr;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow-lg)}.login-art{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:42px;background:linear-gradient(145deg,#315b6b,#244b5a 55%,#183744);color:#f7f5ed;overflow:hidden}.login-art::before,.login-art::after{content:"";position:absolute;inset:auto -12% -25% -10%;height:72%;border:1px solid rgba(255,255,255,.14);border-radius:50%;transform:rotate(-18deg)}.login-art::after{inset:auto -18% -34% -4%;height:80%;border-color:rgba(255,255,255,.09)}.brand-lockup,.login-copy,.login-note{position:relative;z-index:1}.brand-lockup{display:flex;align-items:center;gap:12px}.brand-mark{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#fff;color:#244b5a;font:25px var(--serif);box-shadow:0 8px 20px #122d3b55}.brand-logo{object-fit:contain;padding:3px;border-radius:13px;background:#fff}.brand-lockup small{display:block;font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.72}.brand-lockup strong{font:18px var(--serif)}.login-copy{margin:auto 0;max-width:430px}.login-copy .eyebrow{color:#d9c897}.login-copy h1{margin:13px 0 14px;font:clamp(38px,5vw,57px)/1.02 var(--serif);letter-spacing:-.03em}.login-copy p{max-width:38ch;color:#e0e8e5;font-size:14px;line-height:1.75}.login-points{display:flex;gap:22px;position:relative;z-index:1}.login-points strong{display:block;font:19px var(--serif)}.login-points span{font-size:10px;color:#d4e0dc}.login-form-side{display:flex;align-items:center;padding:clamp(25px,5vw,56px)}.login-form{width:100%;max-width:400px;margin:auto}.login-form h2{margin:0 0 7px;font:31px var(--serif)}.login-form>p{margin:0 0 27px;color:var(--muted);font-size:13px}.login-help{margin-top:19px!important;padding-top:16px;border-top:1px solid var(--line);font-size:12px!important;line-height:1.65}.login-tools{display:flex;justify-content:flex-end;margin-top:12px}
-    .login-tools-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:100%}.install-icon{width:17px;height:17px;object-fit:contain;flex:none;border-radius:4px}.install-sidebar{width:100%;margin-top:9px;justify-content:flex-start}.more-install{margin-top:13px}.install-instructions{margin:0;padding-left:22px;color:var(--muted);line-height:1.9}.install-note{margin-top:15px;padding:11px 13px;border-radius:11px;background:var(--accent-soft);color:var(--accent);font-size:12px;line-height:1.6}.install-dialog-brand{display:flex;align-items:center;gap:13px;margin:2px 0 20px}.install-dialog-brand h2{margin:0;font:24px/1.2 var(--serif)}.install-dialog-brand .modal-intro{margin:5px 0 0}.install-dialog-icon{width:52px;height:52px;flex:none;border:1px solid var(--line);border-radius:13px}
-    .app{min-height:100vh;display:grid;grid-template-columns:252px minmax(0,1fr)}.sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:23px 15px 16px;background:var(--surface);border-right:1px solid var(--line);z-index:20}.side-brand{display:flex;align-items:center;gap:11px;padding:4px 10px 20px;border-bottom:1px solid var(--line)}.side-brand .brand-mark{width:40px;height:40px}.side-brand strong{display:block;font:17px var(--serif)}.side-brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.04em}.nav-caption{padding:21px 10px 8px;font:600 9px var(--mono);letter-spacing:.15em;color:var(--muted);text-transform:uppercase}.nav{display:grid;gap:4px}.nav-item{width:100%;display:flex;align-items:center;gap:11px;padding:10px 11px;border:0;border-radius:11px;background:transparent;color:var(--muted);text-align:left;font-size:13px;font-weight:600;cursor:pointer}.nav-item:hover{background:var(--surface-2);color:var(--ink)}.nav-item.active{background:var(--accent);color:#fff}.nav-icon{width:20px;text-align:center;font-size:15px}.nav-count{margin-left:auto;min-width:20px;padding:2px 6px;border-radius:999px;background:var(--red);color:white;text-align:center;font:600 10px var(--mono)}.nav-item.active .nav-count{background:#ffffff33}.side-spacer{flex:1}.side-bottom{padding:13px 7px 0;border-top:1px solid var(--line)}.user-chip{display:flex;align-items:center;gap:10px;min-width:0}.avatar{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:13px;background:var(--accent-soft);color:var(--accent);font:17px var(--serif)}.avatar.large{width:54px;height:54px;font-size:22px}.user-chip-copy{min-width:0;flex:1}.user-chip-copy strong,.user-chip-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.user-chip-copy strong{font-size:12px}.user-chip-copy small{margin-top:2px;color:var(--muted);font:10px var(--mono)}.side-controls{display:flex;gap:8px;margin-top:13px}.side-controls .btn{flex:1}.developer-credit{display:block;width:max-content;margin:11px 3px 0 auto;color:var(--muted);font:600 10px/1.3 var(--mono);letter-spacing:.08em;text-decoration:none;opacity:.38;transition:opacity .15s,color .15s}.developer-credit:hover,.developer-credit:focus-visible{color:var(--accent);opacity:1}
-    .main{min-width:0}.topbar{position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(18px,3vw,42px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px)}.topbar-title{font:18px var(--serif)}.topbar-left{display:flex;align-items:center;gap:10px}.topbar-right{display:flex;align-items:center;gap:9px}.live-indicator{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}.live-indicator::before{content:"";width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 0 3px var(--green-soft)}.content{width:min(1320px,100%);margin:0 auto;padding:32px clamp(18px,3vw,42px) 70px}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:24px}.page-head h1{margin:0;font:clamp(28px,3vw,37px)/1.08 var(--serif);letter-spacing:-.025em}.page-head p{margin:8px 0 0;color:var(--muted);font-size:13px}.page-actions{display:flex;gap:8px;flex-wrap:wrap}
-    .grid{display:grid;gap:15px;min-width:0}.grid>*{min-width:0}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.stat{position:relative;min-height:122px;padding:17px 18px;overflow:hidden}.stat::after{content:"";position:absolute;width:70px;height:70px;right:-20px;bottom:-29px;border:1px solid var(--line);border-radius:50%;box-shadow:0 0 0 12px color-mix(in srgb,var(--surface-2) 66%,transparent),0 0 0 25px color-mix(in srgb,var(--surface-2) 35%,transparent)}.stat-label{color:var(--muted);font-size:11px;font-weight:650}.stat-value{margin-top:13px;font:34px/.95 var(--serif);font-variant-numeric:tabular-nums}.stat-foot{margin-top:9px;color:var(--muted);font-size:10px}.stat-mark{position:absolute;right:18px;top:17px;width:29px;height:29px;display:grid;place-items:center;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:14px}.stat.warn .stat-mark{background:var(--gold-soft);color:var(--gold)}.stat.danger .stat-mark{background:var(--red-soft);color:var(--red)}.stat.good .stat-mark{background:var(--green-soft);color:var(--green)}
-    .toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 15px}.toolbar .search-wrap{position:relative;flex:1;min-width:210px}.search-wrap input{width:100%;height:40px;padding:9px 12px 9px 36px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink)}.search-wrap::before{content:"⌕";position:absolute;left:13px;top:7px;color:var(--muted);font-size:19px}.toolbar select{height:40px;min-width:130px;padding:8px 30px 8px 11px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink)}.toolbar-note{margin-left:auto;color:var(--muted);font-size:11px}
-    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}table{width:100%;border-collapse:collapse;min-width:720px}thead th{position:sticky;top:0;padding:11px 13px;background:var(--surface-2);color:var(--muted);text-align:left;font:600 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}tbody td{padding:12px 13px;border-top:1px solid var(--line);vertical-align:middle;font-size:12px}tbody tr:hover{background:var(--accent-soft)}.td-primary{font-weight:650}.td-sub{display:block;margin-top:3px;color:var(--muted);font-size:10px}.table-actions{display:flex;gap:5px;white-space:nowrap}.empty{padding:52px 18px;text-align:center;color:var(--muted)}.empty-symbol{display:grid;place-items:center;width:47px;height:47px;margin:0 auto 13px;border-radius:15px;background:var(--accent-soft);color:var(--accent);font-size:20px}.empty strong{display:block;color:var(--ink);font:20px var(--serif)}.empty p{margin:6px auto 0;max-width:42ch;font-size:12px}
-    .pass-list{display:grid;gap:10px}.pass-card{display:flex;align-items:center;gap:14px;padding:15px 16px}.pass-identity{min-width:0;flex:1}.pass-name{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-weight:700}.pass-meta{margin-top:5px;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.pass-side{display:flex;align-items:center;gap:10px;flex:none}.pass-due{text-align:right}.pass-due strong{display:block;font:12px var(--mono)}.pass-due span{color:var(--muted);font-size:10px}.late{color:var(--red)!important}
-    .pagination{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:17px}.page-label{color:var(--muted);font:11px var(--mono)}
-    .hero-card{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:23px 25px;margin-bottom:16px;overflow:hidden;background:linear-gradient(115deg,var(--accent),#315c68);color:#fff;border:0}.hero-card::after{content:"";position:absolute;width:240px;height:240px;right:7%;top:-180px;border:1px solid #ffffff27;border-radius:50%;box-shadow:0 0 0 30px #ffffff0b,0 0 0 65px #ffffff08}.hero-copy,.hero-card .btn{position:relative;z-index:1}.hero-copy .eyebrow{color:#d7c58d}.hero-copy h2{margin:7px 0 4px;font:27px var(--serif)}.hero-copy p{color:#e1e9e5;font-size:12px}.hero-card .btn{background:#fff;color:#244b5a;border-color:#fff}
-    .status-card{padding:23px}.status-top{display:flex;align-items:center;gap:14px}.status-icon{width:47px;height:47px;display:grid;place-items:center;border-radius:15px;background:var(--accent-soft);color:var(--accent);font-size:21px}.status-label{font:23px var(--serif)}.status-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px;padding-top:17px;border-top:1px solid var(--line)}.detail-label{display:block;color:var(--muted);font-size:10px}.detail-value{display:block;margin-top:3px;font-weight:650;font-size:12px;overflow-wrap:anywhere}.notice{padding:13px 15px;margin-bottom:15px;border:1px solid color-mix(in srgb,var(--gold) 30%,var(--line));border-radius:13px;background:var(--gold-soft);color:var(--gold);font-size:12px}
-    .duration-presets{display:flex;flex-wrap:wrap;gap:7px}.duration-option{padding:8px 12px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--muted);font-size:11px;font-weight:650;cursor:pointer}.duration-option:hover{border-color:var(--accent);color:var(--accent)}.duration-option[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:white}.duration-range{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duration-range .field{margin:0}.duration-preview{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:11px;background:var(--accent-soft);color:var(--accent);font-size:11px}.duration-preview[aria-invalid="true"]{background:var(--red-soft);color:var(--red)}
-    .analytics-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:21px 23px;margin-bottom:15px}.analytics-hero strong{display:block;font:23px var(--serif)}.analytics-hero p{margin:4px 0 0;color:var(--muted);font-size:11px}.metric-row{display:flex;align-items:center;gap:10px;margin:10px 0}.metric-row label{width:118px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:10px}.metric-track{height:8px;flex:1;overflow:hidden;border-radius:9px;background:var(--surface-2)}.metric-track span{display:block;height:100%;min-width:2px;border-radius:9px;background:var(--accent)}.metric-value{width:35px;text-align:right;font:10px var(--mono)}
-    .profile-head{display:flex;align-items:center;gap:14px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}.profile-head h2{margin:0;font:24px var(--serif)}.profile-head p{margin:4px 0 0;color:var(--muted);font:11px var(--mono)}
-    .modal-layer{position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:16px;background:#0b1c22aa;backdrop-filter:blur(5px)}.modal{position:relative;width:min(520px,100%);max-height:min(88vh,850px);overflow:auto;padding:23px;border:1px solid var(--line);border-radius:19px;background:var(--surface);box-shadow:var(--shadow-lg);animation:modalIn .17s ease}@keyframes modalIn{from{opacity:0;transform:translateY(8px) scale(.99)}}.modal h2{margin:0 40px 5px 0;font:25px var(--serif)}.modal-intro{margin:0 0 18px;color:var(--muted);font-size:12px}.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);cursor:pointer}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.alert-error{padding:10px 12px;margin-bottom:14px;border-radius:10px;background:var(--red-soft);color:var(--red);font-size:12px}
-    .mobile-nav{display:none}
-    @media(max-width:1100px){.app{grid-template-columns:220px minmax(0,1fr)}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding-top:25px}}
-    @media(max-width:760px){.app{display:block}.sidebar{display:none}.topbar{padding:12px 15px}.content{min-width:0;padding:22px 15px calc(88px + env(safe-area-inset-bottom))}.topbar-title{font-size:16px}.topbar-right .live-indicator{display:none}.mobile-nav{position:fixed;z-index:30;right:0;bottom:0;left:0;display:flex;justify-content:space-around;gap:2px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:color-mix(in srgb,var(--surface) 93%,transparent);backdrop-filter:blur(16px)}.mobile-nav .nav-item{display:grid;justify-items:center;gap:2px;min-width:0;padding:6px 4px;font-size:9px}.mobile-nav .nav-icon{font-size:16px}.mobile-nav .nav-count{position:absolute;transform:translate(12px,-7px);min-width:16px;padding:1px 4px;font-size:8px}.grid-2,.grid-3{grid-template-columns:minmax(0,1fr)}.panel{min-width:0}.page-head{align-items:flex-start}.page-head .page-actions{width:100%}.page-head .page-actions .btn{flex:1}.pass-card{align-items:flex-start;flex-wrap:wrap}.pass-side{width:100%;justify-content:space-between;padding-left:52px}.pass-due{text-align:left}.toolbar-note{width:100%;margin-left:0}.hero-card{align-items:flex-start;padding:20px}.status-details{grid-template-columns:1fr 1fr}}
-    @media(max-width:540px){.login-page{padding:12px}.login-shell{min-height:0;grid-template-columns:1fr;border-radius:21px}.login-art{min-height:265px;padding:24px}.login-copy{margin:32px 0 24px}.login-copy h1{font-size:39px}.login-copy p{font-size:12px}.login-points{gap:15px}.login-points strong{font-size:16px}.login-points span{font-size:9px}.login-form-side{padding:27px 23px}.login-form h2{font-size:27px}.stats-grid{gap:9px}.stat{min-height:108px;padding:13px}.stat-value{font-size:29px}.stat-label{font-size:10px}.stat-mark{right:12px;top:12px}.form-grid{grid-template-columns:minmax(0,1fr)}.form-grid .span-2{grid-column:auto}.duration-range{grid-template-columns:minmax(0,1fr)}.toolbar .search-wrap{min-width:100%}.toolbar select{flex:1}.panel{padding:16px}.analytics-hero{align-items:flex-start;flex-direction:column}.section-head{align-items:flex-start}.status-card{padding:17px}.status-details{grid-template-columns:1fr 1fr}}
-    @media(max-width:600px){.pass-qr-layout{grid-template-columns:minmax(0,1fr);justify-items:start}.pass-qr-image{width:min(190px,100%);height:auto;aspect-ratio:1}.gate-scan-grid{grid-template-columns:minmax(0,1fr)}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#16294d">
+<title>Student Movement Management System | Crescent SNEC SHE Campus, Velimukku</title>
+<link rel="icon" href="https://i.postimg.cc/3wMmTRwL/SNEC-Logo-(2).png">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+/* Palette is defined here so it can be retuned to the logo's exact colours */
+:root{--navy:#16294d;--gold:#c99a2e;--bg:#eef1f6;--surf:#fff;--text:#1b2433;--muted:#66728a;--line:#dde3ee;--bad:#c0392b;--good:#1f8a5b;--warn:#b7791f;--side:#16294d;color-scheme:light}
+[data-theme=dark]{--bg:#0f1626;--surf:#17213a;--text:#e6ebf5;--muted:#93a0ba;--line:#26334f;--side:#0b1120;--navy:#e6ebf5;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 'Public Sans',system-ui,sans-serif;background:var(--bg);color:var(--text)}
+[hidden]{display:none!important}
+h3{margin:0 0 12px;font-size:16px}button,input,select{font:inherit;color:inherit}
+input,select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surf)}
+input[readonly]{background:var(--bg)}input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+label{display:block;font-size:13px;color:var(--muted);font-weight:500}label input,label select{margin-top:4px;color:var(--text)}
+.btn{border:1px solid var(--line);background:var(--surf);padding:9px 16px;border-radius:8px;cursor:pointer;font-weight:500;transition:background .15s}
+.btn:hover{background:var(--bg)}.btn:disabled{opacity:.5;cursor:wait}.btn.pri{background:#16294d;color:#fff;border-color:#16294d}.btn.pri:hover{background:#1f3a6e}.btn.sm{padding:4px 10px;font-size:13px}.btn.bad{color:var(--bad)}.btn.ghost{border-color:transparent}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lcard{width:100%;max-width:380px;background:var(--surf);border-radius:14px;padding:32px;box-shadow:0 8px 30px rgba(22,41,77,.12);text-align:center}
+.lcard img{height:84px;margin-bottom:8px}.lcard .college{font-size:15px;font-weight:700;color:var(--gold);margin:0 0 4px;line-height:1.3}.lcard h1{font-size:20px;margin:0 0 20px}.lcard label{text-align:left;margin-bottom:12px}.lcard .btn{width:100%;margin-top:6px}.err{color:var(--bad);font-size:14px;min-height:20px}.hosting-warning{padding:10px 12px;margin:0 0 16px;border:1px solid #d5a744;border-radius:9px;background:#fff7e2;color:#684d12;font-size:13px;text-align:left}
+#app{display:flex;min-height:100vh}aside{width:250px;background:var(--side);color:#fff;padding:18px 12px;position:fixed;inset:0 auto 0 0;transition:transform .2s,width .2s;z-index:20;overflow:hidden}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px 16px;font-weight:600;line-height:1.2;font-size:14px}.brand img{height:42px;background:#fff;border-radius:8px;padding:3px}.brand small{display:block;font-weight:400;font-size:12px;color:#c9d3ea;margin-top:2px}
+aside a{display:block;padding:10px 12px;margin:2px 0;border-radius:8px;color:#c9d3ea;text-decoration:none;white-space:nowrap}aside a:hover{background:rgba(255,255,255,.08)}aside a.on{background:var(--gold);color:#1a1405;font-weight:600}
+.main{flex:1;margin-left:250px;min-width:0;transition:margin .2s}#app.min aside{width:0;padding:0}#app.min .main{margin-left:0}
+header{display:flex;align-items:center;gap:10px;padding:12px 24px;background:var(--surf);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header h2{margin:0;font-size:18px;flex:1}.who{font-size:13px;color:var(--muted)}main{padding:24px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}.kpi{margin:0}.kpi span{font-size:13px;color:var(--muted)}.kpi b{display:block;font-size:30px;line-height:1.2}.kpi.alert{border-color:var(--bad)}.kpi.alert b{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:18px}.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:12px}
+.form label{margin-bottom:12px}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-weight:600;color:var(--muted);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:9px 10px;border-bottom:1px solid var(--line)}tr.late td{background:rgba(192,57,43,.09)}
+.b{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}.b.Outside{background:#fdf0d5;color:#8a5a00}.b.Returned{background:#d9f2e6;color:#14663f}.b.Overdue{background:#fadbd8;color:#a5281b}.b.Pending{background:#e1e8fb;color:#2b4a9c}.b.Cancelled{background:#e6e8ee;color:#59627a}.b.Active{background:#d9f2e6;color:#14663f}.b.Inactive{background:#e6e8ee;color:#59627a}
+.empty{text-align:center;color:var(--muted);padding:28px 10px}.muted{color:var(--muted);font-size:13px}.mono{font:600 20px monospace;letter-spacing:1px;background:var(--bg);padding:10px;border-radius:8px;text-align:center}
+.bar{display:grid;grid-template-columns:70px 1fr 26px;align-items:center;gap:8px;margin:7px 0;font-size:13px}.bar i{display:block;height:10px;background:var(--gold);border-radius:5px}.bar em{font-style:normal;text-align:right}
+.alertbar{background:rgba(192,57,43,.12);border:1px solid var(--bad);color:var(--bad);padding:10px 14px;border-radius:10px;margin-bottom:18px;font-weight:600}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;font-size:13px;color:var(--muted)}.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tools>*{width:auto}.tools input{max-width:260px}
+.sres{position:relative}.sres div{position:absolute;z-index:5;left:0;right:0;background:var(--surf);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.15);max-height:260px;overflow:auto}.sres button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 12px;cursor:pointer}.sres button:hover{background:var(--bg)}
+#modal{position:fixed;inset:0;background:rgba(10,16,30,.55);display:grid;place-items:center;padding:16px;z-index:50}.dlg{background:var(--surf);border-radius:14px;padding:22px;width:100%;max-width:560px;max-height:90vh;overflow:auto}.dfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.dlg label{margin-bottom:10px}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:60;display:grid;gap:8px}.toast{background:#16294d;color:#fff;padding:11px 16px;border-radius:10px;max-width:340px;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:in .2s}.toast.err{background:var(--bad)}.toast.ok{background:var(--good)}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.sk{height:84px;border-radius:12px;margin-bottom:14px;background:linear-gradient(90deg,var(--line),var(--surf),var(--line));background-size:200% 100%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200% 0}}
+.printhead{display:none}#gate-reader{max-width:420px;margin:12px auto}#qr-canvas{display:block;max-width:100%;margin:12px auto}.online{font-size:12px;color:var(--good)}.online.offline{color:var(--bad)}.menu-icon{width:18px;height:18px;vertical-align:middle}
+@media(max-width:860px){aside{transform:translateX(-100%);width:250px}aside.open{transform:none}.main,#app.min .main{margin-left:0}.grid2{grid-template-columns:1fr}main{padding:14px}.who{display:none}header{flex-wrap:wrap;padding:10px 14px}header h2{flex:1 1 130px}.online{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{aside,header,.noprint,#toasts{display:none!important}.main{margin:0}main{padding:0}.card{border:0}body{background:#fff;color:#000}.printhead{display:block;text-align:center;font-weight:700;font-size:16px;margin-bottom:12px}}
+:root{--navy:#172b4d;--gold:#d1a342;--bg:#f4f6fa;--surf:#fff;--text:#18243a;--muted:#6d7890;--line:#e1e6ef;--bad:#c33d3d;--good:#21845b;--warn:#a87412;--side:#142542;--shadow:0 10px 28px rgba(27,45,77,.06);color-scheme:light}
+[data-theme=dark]{--bg:#0e1728;--surf:#16223a;--text:#e9eef8;--muted:#9ba9c1;--line:#2a3956;--side:#0b1425;--shadow:0 10px 28px rgba(0,0,0,.18);color-scheme:dark}
+body{background:var(--bg);color:var(--text);letter-spacing:.005em}
+button{min-height:40px}
+.btn{border-radius:9px;box-shadow:0 1px 2px rgba(20,37,66,.04);transition:transform .15s,background .15s,border-color .15s,box-shadow .15s}
+.btn:hover{border-color:#c5cfdf;box-shadow:0 4px 12px rgba(20,37,66,.08);transform:translateY(-1px)}
+.btn.pri{background:var(--navy);border-color:var(--navy)}
+.btn.pri:hover{background:#203b68;border-color:#203b68}
+.btn.sm{min-height:34px}
+input,select{min-height:42px;border-radius:9px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(209,163,66,.16);outline:none}
+aside{padding:22px 14px;background:linear-gradient(180deg,#172d51 0%,#11223e 100%);box-shadow:8px 0 24px rgba(20,37,66,.08)}
+.brand{padding:0 8px 22px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12);font-size:14px;letter-spacing:.01em}
+.brand img{height:44px;width:44px;object-fit:contain}
+aside nav{display:grid;gap:4px}
+aside a{position:relative;padding:11px 12px 11px 16px;margin:0;border-radius:9px;color:#d0d9e8;font-size:14px;transition:background .15s,color .15s}
+aside a::before{content:"";display:inline-block;width:7px;height:7px;margin:0 12px 1px 0;border:1.5px solid #8798b5;border-radius:50%;vertical-align:middle}
+aside a:hover{background:rgba(255,255,255,.08);color:#fff}
+aside a.on{background:rgba(209,163,66,.16);color:#f3d78f;box-shadow:inset 3px 0 var(--gold);font-weight:600}
+aside a.on::before{background:var(--gold);border-color:var(--gold)}
+.main{background:var(--bg)}
+header{min-height:68px;padding:12px 28px;background:color-mix(in srgb,var(--surf) 94%,transparent);backdrop-filter:blur(12px);border-bottom-color:var(--line);box-shadow:0 2px 10px rgba(20,37,66,.025)}
+header h2{font-size:19px;font-weight:700;letter-spacing:-.02em}
+main{max-width:1600px;margin:0 auto;padding:28px}
+.card{border-color:var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.card h3{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.page-intro{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 18px;padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(110deg,color-mix(in srgb,var(--gold) 9%,var(--surf)),var(--surf) 62%);box-shadow:var(--shadow)}
+.page-intro h3{margin:2px 0 4px;font-size:21px;letter-spacing:-.03em}
+.page-intro p{margin:0;color:var(--muted);font-size:13px}
+.eyebrow{color:var(--warn);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.kpis{gap:14px}
+.kpi{position:relative;overflow:hidden;padding:18px 20px}
+.kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--gold)}
+.kpi span{display:block;margin-bottom:8px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.kpi b{font-size:29px;font-weight:700;letter-spacing:-.04em}
+.kpi.alert{background:color-mix(in srgb,var(--bad) 5%,var(--surf))}
+.grid2{gap:16px}
+.tw{border:1px solid var(--line);border-radius:10px}
+table{font-size:13px}
+th{padding:11px 12px;background:var(--bg);font-size:11px;letter-spacing:.055em;text-transform:uppercase}
+td{padding:11px 12px;vertical-align:middle}
+tbody tr{transition:background .12s}
+tbody tr:hover td{background:color-mix(in srgb,var(--navy) 3%,var(--surf))}
+tbody tr:last-child td{border-bottom:0}
+tr.late td{background:rgba(195,61,61,.07)}
+.b{display:inline-flex;align-items:center;min-height:24px;padding:3px 10px;font-size:11px;letter-spacing:.01em}
+.b.Outside{background:#fff1d2;color:#805900}.b.Returned,.b.Active{background:#dff3e9;color:#176744}.b.Overdue{background:#fce5e3;color:#a52e26}.b.Pending{background:#e8edff;color:#344f9b}.b.Cancelled,.b.Inactive{background:#eceef3;color:#58637a}
+.filters{padding:18px;box-shadow:var(--shadow)}
+.filters label,.form label{font-size:12px;font-weight:600}
+.tools{align-items:center}
+.tools input{max-width:300px}
+.pager{gap:10px;padding-top:14px}
+.pager span{margin-right:auto}#lu.error{color:var(--bad)}
+.empty{padding:34px 14px}
+.alertbar{border-radius:10px}
+.lcard{position:relative;overflow:hidden;max-width:410px;border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:36px 34px;box-shadow:0 24px 70px rgba(13,31,59,.18)}
+.lcard::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--navy),var(--gold))}
+#login{background:radial-gradient(ellipse at 18% 18%,rgba(209,163,66,.15),transparent 36%),linear-gradient(135deg,#e9eef6,#f8f9fc 55%,#e9edf4)}
+.lcard .college{color:#9a701e;font-size:13px;letter-spacing:.02em}
+.lcard h1{margin-top:8px;line-height:1.35;letter-spacing:-.025em}
+.lcard img{height:76px;width:76px;object-fit:contain}
+.dlg{border:1px solid var(--line);box-shadow:0 24px 70px rgba(9,18,35,.25);border-radius:16px}
+#modal{backdrop-filter:blur(3px)}
+.toast{border-radius:11px}
+.sk{border-radius:14px}
+#nav-scrim{display:none}
+@media(max-width:860px){
+  aside{width:min(290px,84vw);padding:20px 14px}
+  aside.open{box-shadow:12px 0 34px rgba(0,0,0,.22)}
+  #nav-scrim{display:block;position:fixed;inset:0;z-index:15;width:100%;height:100%;min-height:0;border:0;border-radius:0;background:rgba(7,16,30,.48);backdrop-filter:blur(2px)}
+  main{padding:18px}
+  .card{padding:17px}
+  .page-intro{align-items:flex-start;flex-direction:column;padding:18px}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+  .kpi{padding:15px}
+  .kpi b{font-size:25px}
+}
+@media(max-width:520px){
+  header{gap:7px;padding:9px 12px}
+  header h2{font-size:16px;flex:1 1 110px}
+  header .btn{padding:7px 10px;font-size:12px}
+  main{padding:12px}
+  .lcard{padding:30px 24px}
+  .tools>*{max-width:100%}
+  .row3{grid-template-columns:1fr}
+  .filters{grid-template-columns:1fr}
+  .pager{flex-wrap:wrap}
+}
+</style>
 </head>
 <body>
-  <div class="offline" id="offlineBanner" role="status">You’re offline. Reconnect to sync campus movements.</div>
-  <div id="app" aria-live="polite"></div>
-  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
-  <div id="modalHost"></div>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qr-scanner@1.4.2/qr-scanner.umd.min.js"></script>
-  <script>
-    (() => {
-      'use strict';
-      const API_URL = 'https://script.google.com/macros/s/AKfycby5dTzXk9xNvbfEoyL8w0wQcTXV1qUoIen-TkxFt5p-5ECBc3QAlQaCW3QgFIl5brmb_w/exec';
-      const CAMPUS = 'Crescent SNEC';
-      const SUBTITLE = 'Velimukku Campus · Movement Register';
-      const CATEGORIES = ['Academic','Medical','Personal','Family','Emergency','Other'];
-      const PRESETS = [30,60,120,240,480,1440];
-      const PAGE_SIZE = 40;
-      const NAV = {
-        staff: [['overview','Overview','⌂'],['log','Log movement','↗'],['approvals','Approvals','✓'],['board','Live board','◉'],['ledger','Movement ledger','▤'],['users','People','♙'],['profile','My account','○']],
-        admin: [['overview','Overview','⌂'],['log','Log movement','↗'],['approvals','Approvals','✓'],['board','Live board','◉'],['ledger','Movement ledger','▤'],['users','People','♙'],['analytics','Analytics','▥'],['profile','My account','○']],
-        student: [['status','My pass','◉'],['history','My history','▤'],['profile','My account','○']],
-        gatekeeper: [['gate','Gate desk','▣'],['profile','My account','○']]
-      };
-      const state = {
-        theme: localStorage.getItem('crescent_theme') || 'light',
-        token: '', user: null, view: 'login', tab: 'overview',
-        movements: [], users: [], stats: {}, analytics: null,
-        current: null, strikes: 0, history: [], historyStrikes: 0,
-        gatePass: null, gatePassCode: '', gatePassError: '', gateScanMessage: '',
-        gateLookupLoading: false, gateScanner: null, gateScannerActive: false,
-        loading: false, dataLoading: false, modal: null, error: '',
-        filters: { q:'', status:'All', category:'All', role:'All' },
-        page: 1, callbackId: 0, refreshTimer: null, ageTimer: null, installPrompt: null
-      };
-      const $ = (selector, root=document) => root.querySelector(selector);
-      const $$ = (selector, root=document) => Array.from(root.querySelectorAll(selector));
-      const app = $('#app');
-      const modalHost = $('#modalHost');
+<section id="login" hidden>
+  <form class="lcard" id="lf">
+    <img src="https://i.postimg.cc/3wMmTRwL/SNEC-Logo-(2).png" alt="Crescent SNEC SHE Campus logo">
+    <div class="college">Crescent SNEC SHE Campus, Velimukku</div>
+    <h1>Student Movement Management System</h1>
+    <div id="hosting-warning" class="hosting-warning" role="alert" hidden>Open the deployed HTTPS app to sign in. Local HTML files cannot access the app API, camera scanner, or PWA features reliably.</div>
+    <label>Username<input name="username" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <div class="err" id="lerr" role="alert"></div>
+    <button class="btn pri">Sign in</button>
+  </form>
+</section>
+<div id="app" hidden>
+  <button id="nav-scrim" type="button" aria-label="Close navigation" hidden></button>
+  <aside id="side"><div class="brand"><img src="https://i.postimg.cc/3wMmTRwL/SNEC-Logo-(2).png" alt="Crescent SNEC SHE Campus logo"><span>Crescent SNEC SHE Campus<small>Velimukku &middot; Student Movement</small></span></div><nav id="nav"></nav></aside>
+  <div class="main">
+    <header><button class="btn sm" id="menu" aria-label="Toggle menu" aria-expanded="false"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><h2 id="title"></h2><span class="who" id="who"></span><span class="online" id="connection" aria-live="polite"></span><button class="btn sm" id="install" hidden>Install app</button><button class="btn sm" id="theme">Dark mode</button><button class="btn sm" id="out">Sign out</button></header>
+    <main id="view"></main>
+  </div>
+</div>
+<div id="modal" hidden></div><div id="toasts"></div>
+<script>
+/* ===== Configuration ===== */
+const API_BASE_URL = 'https://script.google.com/macros/s/AKfycbxD7kq_6zJ7Dtk6QIsvI7BaMYOk6avTMmoj6rv0m_HirEa1PDKMyP9iyxGF1uUR88M3jA/exec';
+const LOGO = 'https://i.postimg.cc/3wMmTRwL/SNEC-Logo-(2).png';
+const COLLEGE = 'Crescent SNEC SHE Campus, Velimukku';
+const ALL = ['Admin','Teacher','Security'];
+const NAV = [['dashboard','Dashboard',ALL],['new','New movement',['Admin','Teacher']],['live','Live monitoring',ALL],['gate','Gate check',['Admin','Security']],['history','Movement history',ALL],['students','Students',ALL],['reports','Reports',['Admin','Teacher']],['users','User management',['Admin']]];
 
-      function escapeHtml(value) {
-        return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-      }
-      function safeClass(value) { return String(value || '').replace(/[^a-zA-Z0-9_-]/g, ''); }
-      function applyTheme() {
-        document.documentElement.dataset.theme = state.theme === 'dark' ? 'dark' : 'light';
-        const meta = $('meta[name="theme-color"]');
-        if (meta) meta.content = state.theme === 'dark' ? '#141d20' : '#244b5a';
-        localStorage.setItem('crescent_theme', state.theme);
-      }
-      function loadSession() {
-        try {
-          const saved = JSON.parse(localStorage.getItem('crescent_session') || 'null');
-          if (saved && saved.token && saved.user && ['student','staff','admin','gatekeeper'].includes(saved.user.role)) {
-            state.token = saved.token;
-            state.user = saved.user;
-            state.view = 'app';
-            state.tab = saved.user.role === 'student' ? 'status' : 'overview';
-          }
-        } catch (error) {
-          console.warn('Clearing invalid saved session.', error);
-          localStorage.removeItem('crescent_session');
-        }
-      }
-      function saveSession() {
-        if (state.token && state.user) localStorage.setItem('crescent_session', JSON.stringify({token:state.token,user:state.user}));
-        else localStorage.removeItem('crescent_session');
-      }
-      function toast(message, type='') {
-        const node = document.createElement('div');
-        node.className = `toast${type ? ` toast-${safeClass(type)}` : ''}`;
-        node.setAttribute('role', type === 'error' ? 'alert' : 'status');
-        node.textContent = message;
-        $('#toastWrap').appendChild(node);
-        window.setTimeout(() => node.remove(), 4200);
-      }
-      function setOnline() { $('#offlineBanner').classList.toggle('show', !navigator.onLine); }
-      function api(action, payload={}) {
-        if (!navigator.onLine) return Promise.resolve({ok:false,message:'You are offline. Check your connection and try again.'});
-        return new Promise(resolve => {
-          const callback = `crescentCb_${++state.callbackId}_${Date.now().toString(36)}`;
-          const params = new URLSearchParams({action,callback});
-          if (state.token) params.set('token', state.token);
-          Object.entries(payload).forEach(([key,value]) => {
-            if (value !== undefined && value !== null) params.set(key, String(value));
-          });
-          const script = document.createElement('script');
-          let settled = false;
-          const timer = window.setTimeout(() => finish(null), 18000);
-          function finish(data) {
-            if (settled) return;
-            settled = true;
-            window.clearTimeout(timer);
-            delete window[callback];
-            script.remove();
-            resolve(data);
-          }
-          window[callback] = finish;
-          script.onerror = () => finish(null);
-          script.src = `${API_URL}?${params.toString()}`;
-          document.head.appendChild(script);
-        }).then(result => result || ({ok:false,message:'The server did not respond. Please try again.'}));
-      }
-      function guardAuth(result) {
-        if (result && result.authError) { logout(true); return true; }
-        return false;
-      }
-      function fmtDate(value, options={}) {
-        if (!value) return '—';
-        const date = new Date(value);
-        if (Number.isNaN(date.getTime())) return '—';
-        return date.toLocaleString(undefined, options.month ? options : {month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
-      }
-      function fmtTime(value) {
-        if (!value) return '—';
-        const date = new Date(value);
-        return Number.isNaN(date.getTime()) ? '—' : date.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
-      }
-      function localInputValue(date) {
-        const pad = n => String(n).padStart(2,'0');
-        return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
-      }
-      function formatDurationMinutes(value) {
-        const minutes = Math.max(0,Math.round(value));
-        const hours = Math.floor(minutes/60), rest = minutes%60;
-        return [hours ? `${hours} hour${hours===1?'':'s'}` : '',rest ? `${rest} minute${rest===1?'':'s'}` : ''].filter(Boolean).join(' ') || '0 minutes';
-      }
-      function overdueInfo(movement) {
-        if (!movement || movement.status !== 'Approved' || !movement.expectedReturn) return null;
-        const due = new Date(movement.expectedReturn).getTime(), diff = Date.now()-due;
-        if (!Number.isFinite(due) || diff <= 0) return null;
-        const s = Math.floor(diff/1000), days=Math.floor(s/86400),hours=Math.floor(s%86400/3600),mins=Math.floor(s%3600/60),secs=s%60;
-        const pad = n => String(n).padStart(2,'0');
-        return {level:diff>10800000?'crit':'warn',label:`${days}d ${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`,due};
-      }
-      function isLate(m) {
-        return !!(m && m.status==='Completed' && m.timeIn && m.expectedReturn && new Date(m.timeIn)>new Date(m.expectedReturn));
-      }
-      function badge(status) {
-        const allowed = ['Pending','Approved','Completed','Rejected','Active','Inactive'];
-        const key = allowed.includes(status) ? status : 'Pending';
-        return `<span class="badge status-${key}">${escapeHtml(status || 'Unknown')}</span>`;
-      }
-      function roleBadge(role) {
-        const key = ['admin','staff','student','gatekeeper'].includes(role) ? role : 'student';
-        return `<span class="badge role-${key}">${escapeHtml(role || 'student')}</span>`;
-      }
-      function categoryBadge(value) { return `<span class="badge category">${escapeHtml(value || 'Other')}</span>`; }
-      function initials(name) { return String(name||'?').trim().split(/\s+/).slice(0,2).map(part=>part.charAt(0)).join('').toUpperCase(); }
-      function navForUser() { return NAV[state.user && NAV[state.user.role] ? state.user.role : 'staff']; }
-      function countPending() { return Number(state.stats.pending) || state.movements.filter(m=>m.status==='Pending').length; }
-      function countOverdue() { return state.movements.filter(overdueInfo).length; }
-      function titleForTab(tab) { return (navForUser().find(item=>item[0]===tab)||[])[1] || CAMPUS; }
+/* ===== Utilities ===== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tm = i => i ? new Date(i).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : '-';
+const mins = i => Math.max(0, Math.round((Date.now() - new Date(i)) / 6e4));
+const dur = m => m < 60 ? m + ' min' : Math.floor(m / 60) + 'h ' + (m % 60) + 'm';
+const ymd = d => d.toLocaleDateString('en-CA');
+const S = {token: null, user: null, cfg: null, rows: {}};
+let timer = null;
+let gateScanner = null, gateScannerRunning = false, installPrompt = null;
+try { const x = JSON.parse(sessionStorage.getItem('snec')); if (x) { S.token = x.token; S.user = x.user; } } catch (e) {}
 
-      function render() {
-        stopGateScanner();
-        applyTheme();
-        app.innerHTML = state.view === 'login' ? renderLogin() : renderShell();
-        renderPassQr();
-        renderModal();
-        setOnline();
-        if (state.view==='app' && state.tab==='log') initDurationForm();
-      }
-      function renderPassQr() {
-        const image=$('#studentPassQr');
-        if(!image||!state.current||state.current.status!=='Approved'||!state.current.passCode)return;
-        const codeLabel=$('#studentPassCode');
-        if(codeLabel)codeLabel.textContent=state.current.passCode;
-        const code=qrcode(0,'M');
-        code.addData(state.current.passCode);
-        code.make();
-        image.src=code.createDataURL(7,4);
-      }
-      async function copyPassCode() {
-        if(!state.current||state.current.status!=='Approved'||!state.current.passCode)return;
-        if(!navigator.clipboard||!navigator.clipboard.writeText){
-          toast('Copy is unavailable here. Select the manual code or show the QR to gate staff.','error');
-          return;
-        }
-        try{
-          await navigator.clipboard.writeText(state.current.passCode);
-          toast('Pass code copied. Share it only with gate staff.','success');
-        }catch(error){
-          toast(error&&error.message?`Could not copy the pass code: ${error.message}`:'Could not copy the pass code.','error');
-        }
-      }
-      function renderLogin() {
-        return `<main class="login-page">
-          <div class="login-shell">
-            <section class="login-art" aria-label="Campus movement register">
-              <div class="brand-lockup"><img class="brand-mark brand-logo" src="https://i.postimg.cc/dQNpbgBh/SNEC-Logo-(2).png" alt="SNEC logo"><div><small>Campus register</small><strong>${CAMPUS}</strong></div></div>
-              <div class="login-copy"><span class="eyebrow">A considered campus</span><h1>Every journey,<br>accounted for.</h1><p>A clear, reliable record of campus movements, approvals and returns — thoughtfully organized for students and staff.</p></div>
-              <div class="login-points"><div><strong>One ledger</strong><span>Every movement in one place</span></div><div><strong>Live status</strong><span>Returns and approvals at a glance</span></div></div>
-            </section>
-            <section class="login-form-side">
-              <form class="login-form" data-form="login" novalidate>
-                <span class="eyebrow">Welcome back</span><h2>Sign in</h2><p>Use your campus account to continue.</p>
-                ${state.error ? `<div class="alert-error" role="alert">${escapeHtml(state.error)}</div>` : ''}
-                <div class="field"><label for="loginId">Campus ID</label><input id="loginId" name="id" class="mono" autocomplete="username" placeholder="Enter your campus ID" required></div>
-                <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
-                <button class="btn btn-primary btn-block" type="submit" ${state.loading?'disabled':''}>${state.loading?'<span class="spinner"></span> Signing in':'Sign in to register'}</button>
-                <p class="login-help">Use the credentials provided by your campus office. Contact your campus administrator if you need help accessing your account.</p>
-                <div class="login-tools"><div class="login-tools-actions">${installButtonMarkup('btn btn-soft btn-sm')}<button class="btn btn-quiet btn-sm" type="button" data-action="theme">${state.theme==='dark'?'☼ Switch to light':'◐ Switch to dark'} mode</button></div></div>
-              </form>
-            </section>
-          </div>
-        </main>`;
-      }
-      function renderShell() {
-        const user = state.user;
-        const nav = navForUser();
-        const navMarkup = items => items.map(([id,label,icon])=>`<button type="button" class="nav-item ${state.tab===id?'active':''}" data-action="tab" data-tab="${id}" ${state.tab===id?'aria-current="page"':''}><span class="nav-icon" aria-hidden="true">${icon}</span><span>${label}</span>${id==='approvals'&&countPending()?`<span class="nav-count">${countPending()}</span>`:''}${id==='board'&&countOverdue()?`<span class="nav-count">${countOverdue()}</span>`:''}</button>`).join('');
-        return `<div class="app">
-          <aside class="sidebar">
-            <div class="side-brand"><img class="brand-mark brand-logo" src="https://i.postimg.cc/dQNpbgBh/SNEC-Logo-(2).png" alt=""><div><strong>${CAMPUS}</strong><small>Movement register</small></div></div>
-            <div class="nav-caption">${user.role==='student'?'Student portal':user.role==='gatekeeper'?'Gatekeeper station':'Workspace'}</div>
-            <nav class="nav" aria-label="Main navigation">${navMarkup(nav)}</nav>
-            <div class="side-spacer"></div>
-            <div class="side-bottom">
-              <div class="user-chip"><div class="avatar" aria-hidden="true">${escapeHtml(initials(user.name))}</div><div class="user-chip-copy"><strong>${escapeHtml(user.name)}</strong><small>${escapeHtml(user.id)} · ${escapeHtml(user.role)}</small></div></div>
-              <div class="side-controls"><button class="btn btn-quiet btn-sm" type="button" data-action="theme">${state.theme==='dark'?'☼ Light':'◐ Dark'} mode</button><button class="btn btn-quiet btn-sm" type="button" data-action="logout">Sign out</button></div>
-              ${installButtonMarkup('btn btn-soft btn-sm install-sidebar')}
-              ${user.role==='admin'?'<a class="developer-credit" href="https://wa.me/917306814004" target="_blank" rel="noopener noreferrer" aria-label="Contact ImDevops on WhatsApp">ImDevops</a>':''}
-            </div>
-          </aside>
-          <main class="main">
-            <header class="topbar"><div class="topbar-left"><img class="brand-mark brand-logo" src="https://i.postimg.cc/dQNpbgBh/SNEC-Logo-(2).png" alt="" aria-hidden="true" style="width:34px;height:34px;border-radius:10px"><div class="topbar-title">${escapeHtml(titleForTab(state.tab))}</div></div><div class="topbar-right"><span class="live-indicator">${navigator.onLine?'Connected':'Offline'}</span><button class="icon-btn" type="button" data-action="refresh" aria-label="Refresh data">↻</button><button class="icon-btn" type="button" data-action="theme" aria-label="Toggle color theme">${state.theme==='dark'?'☼':'◐'}</button><button class="icon-btn" type="button" data-action="logout" aria-label="Sign out">↗</button></div></header>
-            <div class="content" id="content">${state.dataLoading?renderSkeleton():renderTab()}</div>
-          </main>
-          <nav class="mobile-nav" aria-label="Mobile navigation">${navMarkup(nav.filter(x=>['overview','log','approvals','board','status','history','gate'].includes(x[0])).slice(0,5))}<button type="button" class="nav-item ${['ledger','users','analytics','profile'].includes(state.tab)?'active':''}" data-action="more"><span class="nav-icon">···</span><span>More</span></button></nav>
-        </div>`;
-      }
-      function renderSkeleton() { return `<div class="loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton" style="height:220px"></div></div>`; }
-      function installButtonMarkup(className='btn btn-soft btn-sm') {
-        return isAppInstalled()?'':`<button class="${className}" type="button" data-action="install"><img class="install-icon" src="https://i.postimg.cc/dQNpbgBh/SNEC-Logo-(2).png" alt="" aria-hidden="true"><span>Install app</span></button>`;
-      }
-      function isAppInstalled() {
-        return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
-      }
-      function installInstructions() {
-        const ua=navigator.userAgent;
-        if(/iPhone|iPad|iPod/i.test(ua))return ['Open this page in Safari.','Tap the Share button.','Choose “Add to Home Screen”, then tap Add.'];
-        if(/Android/i.test(ua))return ['Open this page in Chrome.','Tap the ⋮ menu.','Choose “Install app” or “Add to Home screen”.'];
-        return ['Open this page in Chrome or Microsoft Edge.','Select the install icon in the address bar, or open the browser menu.','Choose “Install Crescent SNEC”.'];
-      }
-      async function installApp() {
-        if(isAppInstalled()){toast('Crescent SNEC is already installed.');return}
-        if(!state.installPrompt){state.modal={kind:'install-help'};renderModal();return}
-        const prompt=state.installPrompt;
-        state.installPrompt=null;
-        await prompt.prompt();
-        const choice=await prompt.userChoice;
-        if(choice.outcome==='accepted')toast('Crescent SNEC is being installed.','success');
-      }
-      function pageHead(title, description, actions='') {
-        return `<div class="page-head"><div><h1>${title}</h1><p>${description}</p></div>${actions?`<div class="page-actions">${actions}</div>`:''}</div>`;
-      }
-      function statCard(label,value,detail,icon,kind='') {
-        return `<article class="card stat ${kind}"><div class="stat-mark" aria-hidden="true">${icon}</div><div class="stat-label">${label}</div><div class="stat-value">${escapeHtml(value)}</div><div class="stat-foot">${detail}</div></article>`;
-      }
-      function renderOverview() {
-        const stats=state.stats||{}, pending=state.movements.filter(m=>m.status==='Pending'), out=state.movements.filter(m=>m.status==='Approved'), overdue=out.filter(overdueInfo);
-        const recent=state.movements.slice(0,6);
-        return `<section class="card hero-card"><div class="hero-copy"><span class="eyebrow">Campus movement desk</span><h2>Good ${new Date().getHours()<12?'morning':new Date().getHours()<18?'afternoon':'evening'}, ${escapeHtml(String(state.user.name||'').split(' ')[0])}.</h2><p>${escapeHtml(SUBTITLE)} · A live view of today’s campus movements.</p></div><button class="btn" type="button" data-action="tab" data-tab="log">＋ Log a movement</button></section>
-          <div class="stats-grid">${statCard('Currently out',stats.currentlyOut??out.length,'Approved passes','↗')}${statCard('Needs attention',stats.overdueNow??overdue.length,'Overdue right now','!',overdue.length?'danger':'')}${statCard('Awaiting approval',stats.pending??pending.length,'Requests in queue','◷',pending.length?'warn':'')}${statCard('Today’s movements',stats.today??0,'New register entries','▤')}</div>
-          <div class="grid grid-2" style="margin-top:16px">
-            <section class="card panel"><div class="section-head"><div><h2 class="section-title">Approval queue</h2><p class="section-subtitle">Requests waiting for a decision</p></div><button class="btn btn-quiet btn-sm" data-action="tab" data-tab="approvals">View queue →</button></div>${pending.length?`<div class="pass-list">${pending.slice(0,4).map(passCard).join('')}</div>`:emptyState('✓','All caught up','There are no movement requests waiting for approval.')}</section>
-            <section class="card panel"><div class="section-head"><div><h2 class="section-title">On the move</h2><p class="section-subtitle">${overdue.length?`${overdue.length} pass${overdue.length===1?'':'es'} overdue`:'Currently approved passes'}</p></div><button class="btn btn-quiet btn-sm" data-action="tab" data-tab="board">Open live board →</button></div>${out.length?`<div class="pass-list">${out.slice(0,4).map(m=>passCard(m,true)).join('')}</div>`:emptyState('◎','Campus is all in','No active approved passes at the moment.')}</section>
-          </div>
-          <section class="card panel" style="margin-top:16px"><div class="section-head"><div><h2 class="section-title">Recent activity</h2><p class="section-subtitle">Latest register entries</p></div><button class="btn btn-quiet btn-sm" data-action="tab" data-tab="ledger">Open ledger →</button></div>${recent.length?movementTable(recent,false):emptyState('▤','No movement records','New campus movements will appear here.')}</section>`;
-      }
-      function emptyState(icon,title,text) { return `<div class="empty"><span class="empty-symbol" aria-hidden="true">${icon}</span><strong>${title}</strong><p>${text}</p></div>`; }
-      function passCard(movement,canReturn=false) {
-        const overdue=overdueInfo(movement);
-        return `<article class="card pass-card">
-          <div class="avatar" aria-hidden="true">${escapeHtml(initials(movement.name))}</div>
-          <div class="pass-identity"><div class="pass-name">${escapeHtml(movement.name||'Unknown')} ${roleBadge(movement.role)} ${categoryBadge(movement.category)} ${overdue?`<span class="badge status-${overdue.level==='crit'?'Rejected':'Pending'}" data-overdue="${overdue.due}">${overdue.label}</span>`:''}</div>
-            <div class="pass-meta">${escapeHtml(movement.userId||'No ID')} · ${escapeHtml(movement.destination||'—')} · ${escapeHtml(movement.reason||'No reason recorded')}</div>
-            <div class="pass-meta">Out ${escapeHtml(fmtTime(movement.timeOut))}${movement.expectedReturn?` · Due ${escapeHtml(fmtDate(movement.expectedReturn,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}`:''} · ${badge(movement.status)}</div>
-          </div>
-          <div class="pass-side">${overdue?'<div class="pass-due"><strong class="late">Return overdue</strong><span>Elapsed time</span></div>':''}${movement.status==='Pending'?`<button class="btn btn-primary btn-sm" data-action="decision" data-id="${escapeHtml(movement.movementId)}" data-decision="Approve">Review</button>`:''}${canReturn&&movement.status==='Approved'?`<button class="btn ${overdue?'btn-danger':'btn-soft'} btn-sm" data-action="return" data-id="${escapeHtml(movement.movementId)}">Mark returned</button>`:''}</div>
-        </article>`;
-      }
-      function filteredMovements(rows) {
-        let out=rows;
-        if(state.filters.status!=='All')out=out.filter(m=>m.status===state.filters.status);
-        if(state.filters.category!=='All')out=out.filter(m=>(m.category||'Other')===state.filters.category);
-        const q=state.filters.q.trim().toLowerCase();
-        if(q)out=out.filter(m=>[m.name,m.userId,m.movementId,m.destination,m.reason,m.category,m.class,m.loggedBy,m.approvedBy].some(v=>String(v||'').toLowerCase().includes(q)));
-        return out;
-      }
-      function toolbar({status=false,search='Search movements',category=true,clear=true}={}) {
-        const active=state.filters.q||state.filters.category!=='All'||(status&&state.filters.status!=='All');
-        return `<div class="toolbar"><div class="search-wrap"><input data-filter="q" value="${escapeHtml(state.filters.q)}" placeholder="${escapeHtml(search)}" aria-label="${escapeHtml(search)}"></div>
-          ${status?`<select data-filter="status" aria-label="Filter by status">${['All','Pending','Approved','Completed','Rejected'].map(v=>`<option ${state.filters.status===v?'selected':''}>${v}</option>`).join('')}</select>`:''}
-          ${category?`<select data-filter="category" aria-label="Filter by category"><option value="All">All categories</option>${CATEGORIES.map(v=>`<option ${state.filters.category===v?'selected':''}>${v}</option>`).join('')}</select>`:''}
-          ${clear&&active?`<button class="btn btn-quiet btn-sm" data-action="clearFilters">Clear filters</button>`:''}</div>`;
-      }
-      function movementTable(rows,actions=true) {
-        if(!rows.length)return emptyState('▤','No matching movements','Try adjusting your search or filters.');
-        return `<div class="table-wrap"><table><thead><tr><th>Pass</th><th>Student</th><th>Purpose</th><th>Destination</th><th>Out</th><th>Due back</th><th>Gate exit</th><th>Gate return</th><th>Status</th>${actions?'<th>Action</th>':''}</tr></thead><tbody>${rows.map(m=>`<tr>
-          <td class="mono">${escapeHtml(m.movementId||'—')}</td><td><span class="td-primary">${escapeHtml(m.name||'—')}</span><span class="td-sub">${escapeHtml(m.userId||'')}</span></td>
-          <td>${categoryBadge(m.category)}<span class="td-sub">${escapeHtml(m.reason||'—')}</span></td><td>${escapeHtml(m.destination||'—')}</td>
-          <td>${escapeHtml(fmtDate(m.timeOut,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</td><td>${m.expectedReturn?escapeHtml(fmtDate(m.expectedReturn,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})):'—'}</td>
-          <td>${m.gateOutAt?`${escapeHtml(fmtDate(m.gateOutAt,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}<span class="td-sub">${escapeHtml(m.gateOutBy||'')}</span>`:'—'}</td><td>${m.gateInAt?`${escapeHtml(fmtDate(m.gateInAt,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}<span class="td-sub">${escapeHtml(m.gateInBy||'')}</span>`:'—'}</td>
-          <td>${badge(m.status)}${overdueInfo(m)?`<span class="td-sub late" data-overdue="${overdueInfo(m).due}">${overdueInfo(m).label}</span>`:''}${isLate(m)?'<span class="td-sub late">Late return</span>':''}</td>
-          ${actions?`<td><div class="table-actions">${m.status==='Pending'?`<button class="btn btn-primary btn-sm" data-action="decision" data-id="${escapeHtml(m.movementId)}" data-decision="Approve">Approve</button><button class="btn btn-danger btn-sm" data-action="decision" data-id="${escapeHtml(m.movementId)}" data-decision="Reject">Decline</button>`:''}${m.status==='Approved'?`<button class="btn btn-soft btn-sm" data-action="return" data-id="${escapeHtml(m.movementId)}">Return</button>`:''}</div></td>`:''}
-          </tr>`).join('')}</tbody></table></div>`;
-      }
-      function renderApprovals() {
-        const rows=filteredMovements(state.movements.filter(m=>m.status==='Pending'));
-        return `${pageHead('Approvals','A considered second look at requests before a student leaves.')}${toolbar({search:'Search name, ID, destination…'})}<div class="section-head"><span class="eyebrow">${rows.length} request${rows.length===1?'':'s'} to review</span></div>${rows.length?`<div class="pass-list">${rows.map(passCard).join('')}</div>`:emptyState('✓','Queue is clear','New requests will appear here for staff review.')}`;
-      }
-      function renderGateDesk() {
-        const rows=gateActiveRows();
-        return `${pageHead('Gate desk','Verify the approved pass before exit, then record the student’s return.') }
-          <div class="stats-grid" id="gateDeskStats">${renderGateDeskStats(rows)}</div>
-          <section class="card panel" style="margin-top:16px"><div class="notice">Scan the student’s approved pass at exit and scan the same QR again when they return. Confirm the student’s identity and pass details before recording either action. Name-only passes without a registered student ID cannot display a student QR; ask staff to link the account.</div>
-            <div class="gate-scan-grid">
-              <div><div class="gate-camera"><video id="gateScannerVideo" muted playsinline aria-label="Gate pass QR camera" style="display:none"></video><div class="gate-camera-hint" id="gateCameraHint">Camera scanning needs permission and a secure HTTPS connection. You can also enter the pass code below.</div></div>
-                <p class="gate-scan-status" id="gateScanStatus" role="status">Ready to scan an approved pass.</p>
-                <div class="gate-actions"><button class="btn btn-primary" type="button" data-action="scan-start">Start camera</button><button class="btn" type="button" data-action="scan-stop" hidden>Stop camera</button></div>
-                <form data-form="scan-pass" style="margin-top:14px"><div class="field"><label for="gateManualCode">Enter pass code manually</label><div class="form-grid"><input id="gateManualCode" name="passCode" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" placeholder="64-character pass code" required><button class="btn btn-soft" type="submit">Verify code</button></div></div></form>
-              </div>
-              <div><span class="eyebrow">Scan verification</span><div class="gate-scan-result" id="gateScanResult">${renderGateScanResult()}</div></div>
-            </div>
-          </section>
-          <section class="card panel" style="margin-top:16px"><div class="section-head"><div><h2 class="section-title">Active approved passes</h2><p class="section-subtitle">A reference list only — use the student’s QR code to record gate events.</p></div><button class="btn" type="button" data-action="refresh">↻ Refresh</button></div><div class="toolbar"><div class="search-wrap"><input data-filter="q" value="${escapeHtml(state.filters.q)}" placeholder="Search student name, campus ID or pass…" aria-label="Search gate passes"></div></div>
-          <div id="gateActivePasses">${renderGateActivePasses(rows)}</div></section>`;
-      }
-      function gateActiveRows() {
-        const q=state.filters.q.trim().toLowerCase();
-        return state.movements.filter(m=>m.status==='Approved'&&(!q||[m.name,m.userId,m.movementId,m.destination,m.class,m.category].some(v=>String(v||'').toLowerCase().includes(q))));
-      }
-      function renderGateDeskStats(rows) {
-        const waiting=rows.filter(m=>!m.gateOutAt).length,outside=rows.length-waiting;
-        return `${statCard('Awaiting exit',waiting,'Approved passes not yet verified','↗')}${statCard('Outside campus',outside,'Verified gate exits','◉')}${statCard('Active passes',rows.length,'Approved and not returned','▣')}${statCard('Last checked','Live','Refreshes every 30 seconds','↻')}`;
-      }
-      function renderGateScanResult() {
-        if(state.gatePassError)return `<div class="gate-error" role="alert">${escapeHtml(state.gatePassError)}</div>`;
-        if(!state.gatePass)return state.gateScanMessage?`<p>${escapeHtml(state.gateScanMessage)}</p>`:`<div class="empty"><span class="empty-symbol" aria-hidden="true">▣</span><strong>Awaiting pass QR</strong><p>Scan the QR code or enter its code to verify the active pass.</p></div>`;
-        const pass=state.gatePass,exiting=pass.action==='exit';
-        return `<div class="gate-pass-verified"><span class="badge status-Approved">${exiting?'Exit scan':'Return scan'} · verified</span><h3>${escapeHtml(pass.name||'Student')}</h3><p>${escapeHtml(pass.userId||'No campus ID')} · ${escapeHtml(pass.class||'—')} · Pass ${escapeHtml(pass.movementId||'—')}</p><p>${escapeHtml(pass.destination||'—')} · Due ${escapeHtml(fmtDate(pass.expectedReturn))}</p>${pass.overdue?`<p class="late">Overdue: gate staff must record a reason for the return.</p>`:''}<div class="gate-actions"><button class="btn btn-primary" type="button" data-action="gate-scan-confirm">${exiting?'Confirm exit':'Confirm return'}</button><button class="btn btn-quiet" type="button" data-action="gate-scan-clear">Clear</button></div></div>`;
-      }
-      function renderGateActivePasses(rows) {
-        return rows.length?`<div class="pass-list">${rows.map(m=>{const late=overdueInfo(m);return `<article class="card pass-card"><div class="avatar" aria-hidden="true">${escapeHtml(initials(m.name))}</div><div class="pass-identity"><div class="pass-name">${escapeHtml(m.name||'Unknown')} ${categoryBadge(m.category)} ${late?`<span class="badge status-Rejected" data-overdue="${late.due}">${late.label} overdue</span>`:''}</div><div class="pass-meta">${escapeHtml(m.userId||'No campus ID')} · ${escapeHtml(m.class||'—')} · Pass ${escapeHtml(m.movementId||'—')}</div><div class="pass-meta">Destination: ${escapeHtml(m.destination||'—')} · Due ${escapeHtml(fmtDate(m.expectedReturn,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</div><div class="pass-meta">${m.gateOutAt?`Exit verified ${escapeHtml(fmtDate(m.gateOutAt))} by ${escapeHtml(m.gateOutBy||'gate staff')}`:'Awaiting exit verification'}</div></div><div class="pass-side"><span class="badge status-Approved">${m.gateOutAt?'Outside campus':'Awaiting exit'}</span></div></article>`}).join('')}</div>`:emptyState('▣','No active approved passes','Approved passes will appear here for gate verification.') ;
-      }
-      function stopGateScanner() {
-        if(!state.gateScanner)return;
-        state.gateScanner.destroy();
-        state.gateScanner=null;
-        state.gateScannerActive=false;
-      }
-      function pauseGateScanner() {
-        if(state.gateScanner)state.gateScanner.pause();
-        state.gateScannerActive=false;
-        const start=$('[data-action="scan-start"]'),stop=$('[data-action="scan-stop"]');
-        if(start)start.hidden=false;
-        if(stop)stop.hidden=true;
-        const video=$('#gateScannerVideo'),hint=$('#gateCameraHint');
-        if(video)video.style.display='none';
-        if(hint)hint.hidden=false;
-      }
-      async function requestCameraAccess() {
-        // Must run directly from the tap so mobile browsers show the permission prompt.
-        const attempts=[{video:{facingMode:{ideal:'environment'}},audio:false},{video:true,audio:false}];
-        let lastError=null;
-        for(const constraints of attempts){
-          try{
-            const stream=await navigator.mediaDevices.getUserMedia(constraints);
-            stream.getTracks().forEach(track=>track.stop());
-            return null;
-          }catch(error){
-            lastError=error;
-            if(error&&(error.name==='NotAllowedError'||error.name==='SecurityError'||error.name==='NotFoundError'||error.name==='NotReadableError'))break;
-          }
-        }
-        return lastError;
-      }
-      function cameraErrorMessage(error) {
-        const name=error&&error.name||'';
-        const embedded=window.self!==window.top;
-        if(!window.isSecureContext)return 'Camera needs a secure HTTPS address. Open the https:// link of this app.';
-        if(name==='NotAllowedError'||name==='SecurityError'){
-          if(embedded)return 'Camera is blocked because this page is embedded inside another page. Open the app link directly in Chrome or Safari.';
-          const ua=navigator.userAgent;
-          if(/iPhone|iPad|iPod/i.test(ua))return 'Camera is blocked. Go to Settings › Safari › Camera (or Settings › the installed app) and choose Allow, then reload.';
-          return 'Camera is blocked. Tap the lock icon in the address bar › Permissions › Camera › Allow (or Android Settings › Apps › Chrome › Permissions › Camera), then reload.';
-        }
-        if(name==='NotFoundError'||name==='OverconstrainedError')return 'No camera was found on this device.';
-        if(name==='NotReadableError'||name==='AbortError')return 'The camera is in use by another app. Close it and try again.';
-        return 'Camera could not start. Enter the pass code manually.';
-      }
-      async function startGateScanner() {
-        const video=$('#gateScannerVideo'),hint=$('#gateCameraHint'),status=$('#gateScanStatus');
-        if(!video||!status)return;
-        if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-          status.textContent=window.isSecureContext?'Camera scanning is not available in this browser. Enter the pass code manually.':'Camera needs a secure HTTPS address. Open the https:// link of this app.';
-          return;
-        }
-        if(typeof QrScanner==='undefined'){
-          status.textContent='The QR scanner could not be loaded. Check your connection and reload, or enter the pass code manually.';
-          return;
-        }
-        status.textContent='Requesting camera access…';
-        const accessError=await requestCameraAccess();
-        if(accessError){
-          const message=cameraErrorMessage(accessError);
-          if(hint){hint.hidden=false;hint.textContent=message}
-          status.textContent=message;
-          toast(message,'error');
-          return;
-        }
-        if(!state.gateScanner){
-          state.gateScanner=new QrScanner(video,result=>{
-            if(state.gateLookupLoading)return;
-            state.gateScanner.pause();
-            lookupGatePass(result.data);
-          },{returnDetailedScanResult:true,preferredCamera:'environment',maxScansPerSecond:10,onDecodeError:()=>{}});
-        }
-        try{
-          video.setAttribute('playsinline','');video.muted=true;
-          video.style.display='block';
-          if(hint)hint.hidden=true;
-          await state.gateScanner.start();
-          state.gateScannerActive=true;
-          status.textContent='Camera ready. Hold the student’s QR code inside the frame.';
-          const start=$('[data-action="scan-start"]'),stop=$('[data-action="scan-stop"]');
-          if(start)start.hidden=true;
-          if(stop)stop.hidden=false;
-        }catch(error){
-          stopGateScanner();
-          video.style.display='none';
-          const message=cameraErrorMessage(typeof error==='string'?{name:/denied|permission/i.test(error)?'NotAllowedError':'Error'}:error);
-          if(hint){hint.hidden=false;hint.textContent=message}
-          status.textContent=message;
-          toast(message,'error');
-        }
-      }
-      async function lookupGatePass(value) {
-        if(state.gateLookupLoading)return;
-        pauseGateScanner();
-        const passCode=String(value||'').trim().replace(/^crescent-snec-pass:/i,'').trim();
-        state.gatePass=null;state.gatePassCode='';state.gatePassError='';state.gateScanMessage='';
-        const status=$('#gateScanStatus');
-        if(!/^[a-f0-9]{64}$/i.test(passCode)){
-          state.gatePassError='This does not look like a valid campus pass code.';
-          if(status)status.textContent='Pass code format not recognized.';
-          renderGateScanResultInPlace();
-          return;
-        }
-        state.gateLookupLoading=true;
-        if(status)status.textContent='Checking the pass with the campus register…';
-        renderGateScanResultInPlace();
-        try{
-          const result=await api('gateLookupPass',{passCode});
-          if(guardAuth(result))return;
-          if(!result.ok){
-            state.gatePassError=result.message||'This pass could not be verified.';
-            if(status)status.textContent='Pass not verified.';
-            return;
-          }
-          state.gatePass=result.pass;
-          state.gatePassCode=passCode;
-          if(status)status.textContent='Pass verified. Check the student’s identity and confirm the gate action.';
-        }finally{
-          state.gateLookupLoading=false;
-          renderGateScanResultInPlace();
-        }
-      }
-      function renderGateScanResultInPlace() {
-        const result=$('#gateScanResult');
-        if(result)result.innerHTML=renderGateScanResult();
-      }
-      function clearGateScan(message='Ready for the next pass QR.') {
-        state.gatePass=null;state.gatePassCode='';state.gatePassError='';state.gateScanMessage=message;
-        const status=$('#gateScanStatus');
-        if(status)status.textContent=message;
-        renderGateScanResultInPlace();
-      }
-      async function refreshGateDeskPreservingScanner() {
-        const result=await api('getGateDesk');
-        if(guardAuth(result))return;
-        if(!result.ok){toast(result.message||'Gate action was recorded, but the active-pass list could not be refreshed.','error');return}
-        state.movements=Array.isArray(result.movements)?result.movements:[];
-        const rows=gateActiveRows(),stats=$('#gateDeskStats'),passes=$('#gateActivePasses');
-        if(stats)stats.innerHTML=renderGateDeskStats(rows);
-        if(passes)passes.innerHTML=renderGateActivePasses(rows);
-      }
-      function openGateScanAction() {
-        const pass=state.gatePass;
-        if(!pass||!state.gatePassCode)return;
-        const late=pass.action==='return'&&pass.overdue;
-        state.modal={kind:pass.action==='exit'?'gate-exit':late?'gate-return-late':'gate-return',data:{movementId:pass.movementId,name:pass.name,destination:pass.destination,passCode:state.gatePassCode}};
-        renderModal();
-      }
-      function renderBoard() {
-        let rows=filteredMovements(state.movements.filter(m=>m.status==='Approved'));
-        rows=rows.slice().sort((a,b)=>(overdueInfo(b)?1:0)-(overdueInfo(a)?1:0));
-        return `${pageHead('Live board','See who is off campus and when each pass is due back.')}${toolbar({search:'Search student, ID or destination…'})}<div class="section-head"><span class="eyebrow">${rows.length} currently out · ${rows.filter(overdueInfo).length} overdue</span><span class="live-indicator">Auto-updates every 30 sec</span></div>${rows.length?`<div class="pass-list">${rows.map(m=>passCard(m,true)).join('')}</div>`:emptyState('◎','Everyone is on campus','There are no active approved passes right now.')}`;
-      }
-      function renderLedger() {
-        const rows=filteredMovements(state.movements),pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));
-        state.page=Math.min(Math.max(1,state.page),pages);
-        const start=(state.page-1)*PAGE_SIZE,shown=rows.slice(start,start+PAGE_SIZE);
-        return `${pageHead('Movement ledger','Search the full register, review pass details and export your filtered results.',`<button class="btn btn-soft" data-action="export">↓ Export CSV</button>`)}${toolbar({status:true,search:'Search student, reason, ID…'})}<p class="toolbar-note" style="margin:0 0 12px">${rows.length?start+1:0}–${Math.min(start+PAGE_SIZE,rows.length)} of ${rows.length} matching · ${state.movements.length} total</p>${movementTable(shown,true)}${pages>1?`<div class="pagination"><button class="btn btn-sm" data-action="page" data-page="${state.page-1}" ${state.page===1?'disabled':''}>← Previous</button><span class="page-label">Page ${state.page} of ${pages}</span><button class="btn btn-sm" data-action="page" data-page="${state.page+1}" ${state.page===pages?'disabled':''}>Next →</button></div>`:''}`;
-      }
-      function renderLog() {
-        return `${pageHead('Log a movement','Create a gate pass and set a clear expected return window.')}
-          <div class="grid grid-2"><section class="card panel"><form data-form="movement" novalidate>
-            <div class="form-grid"><div class="field"><label for="studentId">Student ID <span class="muted">(optional)</span></label><input id="studentId" name="studentId" class="mono" autocomplete="off" placeholder="Search registered student" data-student-lookup><span class="field-hint">Link a registered ID so the student can view their pass QR.</span></div><div class="field"><label for="studentName">Student name</label><input id="studentName" name="studentName" required autocomplete="off" placeholder="Enter full name" data-student-name></div></div>
-            <p class="field-hint" id="studentHint" aria-live="polite"></p>
-            <div class="field"><label for="category">Movement category</label><select id="category" name="category">${CATEGORIES.map(c=>`<option ${c==='Personal'?'selected':''}>${c}</option>`).join('')}</select></div>
-            <div class="field"><label>Expected duration</label><div class="duration-presets" role="group" aria-label="Quick duration presets">${PRESETS.map(min=>`<button class="duration-option" type="button" data-action="preset" data-minutes="${min}" aria-pressed="${min===120}">${min<60?`${min} min`:min%60?formatDurationMinutes(min):`${min/60} hour${min===60?'':'s'}`}</button>`).join('')}<button class="duration-option" type="button" data-action="preset-custom" aria-pressed="false">Custom date &amp; time</button></div></div>
-            <input type="hidden" name="expectedDuration" value="2">
-            <div class="duration-range"><div class="field"><label for="departureAt">From · departure</label><input id="departureAt" name="departureAt" type="datetime-local" readonly></div><div class="field"><label for="returnAt">To · expected return</label><input id="returnAt" name="returnAt" type="datetime-local" step="60" required></div></div>
-            <div class="duration-preview" data-duration-preview role="status" aria-live="polite"><span aria-hidden="true">◷</span><span data-duration-message></span></div>
-            <p class="field-hint" style="margin:7px 0 17px">Choose an expected return time after departure. If approval is pending, the duration begins when it is approved.</p>
-            <div class="field"><label for="destination">Destination</label><input id="destination" name="destination" required placeholder="Where is the student going?"></div>
-            <div class="field"><label for="reason">Reason for leaving</label><textarea id="reason" name="reason" required placeholder="A short, specific explanation"></textarea></div>
-            <label class="checkline"><input type="checkbox" name="autoApprove" value="1" checked> Approve immediately (student may leave now)</label>
-            <button type="submit" class="btn btn-primary btn-block">Create movement pass</button>
-          </form></section>
-          <aside><section class="card panel"><span class="eyebrow">At a glance</span><h2 class="section-title" style="margin-top:8px">A clear record, every time.</h2><p class="section-subtitle" style="line-height:1.7">Registered students are matched by campus ID. Set a return time so staff can spot overdue passes promptly.</p><div style="height:14px"></div><div class="notice">Overdue returns require a reason before they can be marked complete.</div><div class="section-subtitle">Active passes: <strong style="color:var(--ink)">${state.movements.filter(m=>['Approved','Pending'].includes(m.status)).length}</strong></div></section></aside></div>`;
-      }
-      function renderUsers() {
-        const q=state.filters.q.toLowerCase(),role=state.filters.role;
-        const rows=state.users.filter(u=>(role==='All'||u.role===role)&&(!q||String(u.name).toLowerCase().includes(q)||String(u.id).toLowerCase().includes(q)||String(u.class||'').toLowerCase().includes(q)));
-        return `${pageHead('People','Maintain the campus directory and staff access.',`<button class="btn btn-primary" data-action="add-user">＋ Add person</button>`)}
-          <div class="toolbar"><div class="search-wrap"><input data-filter="q" value="${escapeHtml(state.filters.q)}" placeholder="Search by name, ID or class…" aria-label="Search users"></div><select data-filter="role"><option>All</option>${['student','staff','gatekeeper','admin'].map(r=>`<option ${role===r?'selected':''}>${r}</option>`).join('')}</select><span class="toolbar-note">${rows.length} of ${state.users.length} people</span></div>
-          ${rows.length?`<div class="table-wrap"><table><thead><tr><th>Person</th><th>Role</th><th>Class / department</th><th>Phone</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows.map(u=>`<tr><td><span class="td-primary">${escapeHtml(u.name)}</span><span class="td-sub mono">${escapeHtml(u.id)}</span></td><td>${roleBadge(u.role)}</td><td>${escapeHtml(u.class||'—')}</td><td>${escapeHtml(u.phone||'—')}</td><td>${badge(u.status||'Active')}</td><td><div class="table-actions">${state.user.role==='admin'||u.role!=='admin'?`<button class="btn btn-sm" data-action="edit-user" data-id="${escapeHtml(u.id)}">Edit</button>`:'—'}${state.user.role==='admin'?`<button class="btn btn-danger btn-sm" data-action="delete-user" data-id="${escapeHtml(u.id)}">Remove</button>`:''}</div></td></tr>`).join('')}</tbody></table></div>`:emptyState('♙','No people found','Try another search or add a new person.')}`;
-      }
-      function renderProfile() {
-        const u=state.user;
-        return `${pageHead('My account','Your campus identity and account security.')}
-          <div class="grid grid-2"><section class="card panel"><div class="profile-head"><div class="avatar large">${escapeHtml(initials(u.name))}</div><div><h2>${escapeHtml(u.name)}</h2><p>${escapeHtml(u.id)} · ${escapeHtml(u.role)}</p></div></div><div class="status-details" style="margin:0;padding:0;border:0"><div><span class="detail-label">Campus ID</span><span class="detail-value mono">${escapeHtml(u.id)}</span></div><div><span class="detail-label">Role</span><span class="detail-value">${escapeHtml(u.role)}</span></div><div><span class="detail-label">Class / department</span><span class="detail-value">${escapeHtml(u.class||u.className||'—')}</span></div><div><span class="detail-label">Phone</span><span class="detail-value">${escapeHtml(u.phone||'—')}</span></div></div>${u.role==='student'?`<div style="margin-top:18px"><span class="eyebrow">Late returns on record</span><div style="margin-top:6px;font:26px var(--serif)">${state.strikes}</div></div>`:''}</section>
-          <section class="card panel"><div class="section-head"><div><h2 class="section-title">Change password</h2><p class="section-subtitle">Choose at least four characters.</p></div></div><form data-form="password" novalidate><div class="field"><label for="oldPassword">Current password</label><input id="oldPassword" type="password" name="oldPassword" autocomplete="current-password" required></div><div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" name="newPassword" minlength="4" autocomplete="new-password" required></div><button class="btn btn-primary" type="submit">Update password</button></form></section></div>`;
-      }
-      function renderStudentStatus() {
-        const m=state.current;
-        const labels={Approved:['Currently off campus','↗'],Pending:['Awaiting approval','◷'],Completed:['Returned to campus','✓'],Rejected:['Request declined','×']};
-        const status=m?(labels[m.status]||[m.status,'◉']):null;
-        return `${pageHead(`Welcome, ${escapeHtml(String(state.user.name||'').split(' ')[0])}`,'Your latest campus pass and return status.')}
-          ${state.strikes?`<div class="notice"><strong>${state.strikes} late return${state.strikes===1?'':'s'} on record.</strong> Please plan ahead and return by the time on your pass.</div>`:''}
-          ${m?`<section class="card status-card"><div class="status-top"><span class="status-icon">${status[1]}</span><div><span class="eyebrow">Latest pass status</span><div class="status-label">${escapeHtml(status[0])}</div></div><div style="margin-left:auto">${badge(m.status)}</div></div>
-            <div class="status-details"><div><span class="detail-label">Destination</span><span class="detail-value">${escapeHtml(m.destination||'—')}</span></div><div><span class="detail-label">Category</span><span class="detail-value">${escapeHtml(m.category||'Other')}</span></div><div><span class="detail-label">Departure</span><span class="detail-value">${escapeHtml(fmtDate(m.timeOut||m.createdAt))}</span></div><div><span class="detail-label">Expected return</span><span class="detail-value">${escapeHtml(fmtDate(m.expectedReturn))}</span></div><div><span class="detail-label">Reason</span><span class="detail-value">${escapeHtml(m.reason||'—')}</span></div><div><span class="detail-label">Staff remarks</span><span class="detail-value">${escapeHtml(m.remarks||'—')}</span></div></div>
-            ${m.status==='Approved'&&m.passCode?`<div class="pass-qr-layout"><div><span class="eyebrow">Gate pass QR</span><h2 class="section-title" style="margin-top:6px">Show this code at the gate</h2><p>The gatekeeper will scan it when you leave and scan the same code again when you return. Keep it private and show it only to gate staff.</p><div class="pass-code"><span class="detail-label">Manual code</span><code id="studentPassCode"></code><button class="btn btn-quiet btn-sm" type="button" data-action="copy-pass-code">Copy code</button></div></div><img id="studentPassQr" class="pass-qr-image" alt="QR code for your approved campus pass"></div>`:''}
-            ${overdueInfo(m)?`<div class="notice" style="margin:17px 0 0">This pass is overdue by <strong data-overdue="${overdueInfo(m).due}">${overdueInfo(m).label}</strong>. Please contact campus staff.</div>`:''}</section>`:emptyState('◎','No pass on record','Your latest movement status will appear here.')}
-          <section class="card panel" style="margin-top:15px"><span class="eyebrow">Your portal</span><h2 class="section-title" style="margin-top:7px">Stay informed.</h2><p class="section-subtitle">Your history includes previous destinations, status changes, remarks and late-return records.</p><button class="btn btn-soft btn-sm" style="margin-top:13px" data-action="tab" data-tab="history">View movement history →</button></section>`;
-      }
-      function renderStudentHistory() {
-        let rows=state.history;
-        if(state.filters.status!=='All')rows=rows.filter(m=>m.status===state.filters.status);
-        if(state.filters.category!=='All')rows=rows.filter(m=>(m.category||'Other')===state.filters.category);
-        const q=state.filters.q.toLowerCase();
-        if(q)rows=rows.filter(m=>[m.destination,m.reason,m.movementId,m.category].some(v=>String(v||'').toLowerCase().includes(q)));
-        return `${pageHead('My movement history',`${state.historyStrikes} late return${state.historyStrikes===1?'':'s'} recorded.`)}${toolbar({status:true,search:'Search destination or reason…'})}${rows.length?movementTable(rows,false):emptyState('▤','No matching history','Your movement records will appear here.')}`;
-      }
-      function renderAnalytics() {
-        const a=state.analytics;
-        if(!a)return `${pageHead('Analytics','A high-level view of campus movement trends.',`<button class="btn" data-action="analytics-refresh">↻ Refresh</button>`)}${renderSkeleton()}`;
-        const maxOf=arr=>Math.max(1,...arr.map(x=>Number(x.count)||0));
-        const bars=(arr,labelFn,valueFn,max)=>arr.length?arr.map(item=>`<div class="metric-row"><label title="${escapeHtml(labelFn(item))}">${escapeHtml(labelFn(item))}</label><div class="metric-track"><span style="width:${Math.max(2,Math.min(100,(Number(valueFn(item))/max)*100))}%"></span></div><span class="metric-value">${escapeHtml(valueFn(item))}</span></div>`).join(''):emptyState('▥','No data yet','Movement analytics will appear once passes are recorded.');
-        return `${pageHead('Movement analytics','Useful patterns for a safer, more coordinated campus.',`<button class="btn" data-action="analytics-refresh">↻ Refresh</button><button class="btn btn-soft" data-action="print">Print report</button>`)}
-          <div class="analytics-hero card"><div><span class="eyebrow">All recorded movements</span><strong>${Number(a.totalMovements)||0} passes</strong><p>Completed return rate ${Number(a.returnRate)||0}% · Average duration ${Number(a.avgDuration)||0} hours</p></div><div class="stats-grid" style="grid-template-columns:repeat(2,minmax(95px,1fr));min-width:min(290px,100%);gap:8px">${statCard('Overdue',a.overdueNow||0,'Still out past due','!',a.overdueNow?'danger':'')}${statCard('Late returns',a.totalStrikes||0,'All-time recorded','◷')}</div></div>
-          <div class="grid grid-2"><section class="card panel"><div class="section-head"><div><h2 class="section-title">Daily activity</h2><p class="section-subtitle">Last seven days</p></div></div>${bars(a.dailyActivity||[],x=>String(x.date||'').slice(5),x=>x.count,maxOf(a.dailyActivity||[]))}</section>
-            <section class="card panel"><div class="section-head"><div><h2 class="section-title">Top destinations</h2><p class="section-subtitle">Most visited locations</p></div></div>${bars(a.topDestinations||[],x=>x.destination||'Unknown',x=>x.count,maxOf(a.topDestinations||[]))}</section>
-            <section class="card panel"><div class="section-head"><div><h2 class="section-title">Movements by category</h2><p class="section-subtitle">Past two weeks</p></div></div>${(()=>{
-              const series=a.reasonFrequency&&a.reasonFrequency.series||[],totals=series.map(x=>({category:x.category,count:(x.counts||[]).reduce((sum,n)=>sum+(Number(n)||0),0)}));
-              return bars(totals,x=>x.category,x=>x.count,maxOf(totals));
-            })()}</section>
-            <section class="card panel"><div class="section-head"><div><h2 class="section-title">Top students</h2><p class="section-subtitle">By number of passes</p></div></div>${bars(a.topStudents||[],x=>x.name,x=>x.total,maxOf((a.topStudents||[]).map(x=>({count:x.total}))))}</section>
-          </div>
-          <section class="card panel" style="margin-top:15px"><div class="section-head"><div><h2 class="section-title">Approval outcomes</h2><p class="section-subtitle">Approved and declined requests by category</p></div></div>${(()=>{
-            const rows=a.approvalFunnel||[],max=Math.max(1,...rows.map(x=>(Number(x.approved)||0)+(Number(x.rejected)||0)));
-            return rows.map(x=>`<div class="metric-row"><label>${escapeHtml(x.category)}</label><div class="metric-track"><span style="width:${Math.max(2,((Number(x.approved)||0)/max)*100)}%"></span></div><span class="metric-value">${Number(x.approved)||0} / ${Number(x.rejected)||0}</span></div>`).join('');
-          })()}</section>`;
-      }
-      function renderTab() {
-        if(!state.user)return '';
-        if(state.user.role==='gatekeeper')return state.tab==='profile'?renderProfile():renderGateDesk();
-        if(state.user.role==='student'){
-          if(state.tab==='history')return renderStudentHistory();
-          if(state.tab==='profile')return renderProfile();
-          return renderStudentStatus();
-        }
-        switch(state.tab){
-          case 'log':return renderLog();
-          case 'approvals':return renderApprovals();
-          case 'board':return renderBoard();
-          case 'ledger':return renderLedger();
-          case 'users':return renderUsers();
-          case 'analytics':return renderAnalytics();
-          case 'profile':return renderProfile();
-          default:return renderOverview();
-        }
-      }
-      function renderContent(restoreFilter='') {
-        const root=$('#content');
-        if(!root)return;
-        stopGateScanner();
-        root.innerHTML=state.dataLoading?renderSkeleton():renderTab();
-        if(state.tab==='log')initDurationForm();
-        if(restoreFilter){
-          const input=$(`[data-filter="${restoreFilter}"]`,root);
-          if(input){input.focus();input.setSelectionRange?.(input.value.length,input.value.length);}
-        }
-      }
-      function initDurationForm() {
-        const form=$('[data-form="movement"]');
-        if(!form)return;
-        const startField=$('[name="departureAt"]',form),endField=$('[name="returnAt"]',form);
-        if(!form.dataset.startMs){
-          const start=new Date();start.setSeconds(0,0);form.dataset.startMs=String(start.getTime());
-        }
-        const startMs=Number(form.dataset.startMs);
-        if(!startField.value)startField.value=localInputValue(new Date(startMs));
-        endField.min=localInputValue(new Date(startMs));
-        if(!endField.value)endField.value=localInputValue(new Date(startMs+120*60000));
-        updateDurationUI(form);
-      }
-      function updateDurationUI(form,minutes) {
-        if(!form)return;
-        if(Number.isFinite(minutes)){
-          form.dataset.durationMode='preset';
-          form.dataset.durationMinutes=String(minutes);
-        }
-        const startMs=Number(form.dataset.startMs)||Date.now();
-        const startField=$('[name="departureAt"]',form),endField=$('[name="returnAt"]',form),hidden=$('[name="expectedDuration"]',form);
-        const start=new Date(startMs);
-        if(startField&&!startField.value)startField.value=localInputValue(start);
-        endField.min=localInputValue(start);
-        if(Number.isFinite(minutes))endField.value=localInputValue(new Date(startMs+minutes*60000));
-        const returnAt=endField.value?new Date(endField.value):null;
-        const duration=returnAt&&!Number.isNaN(returnAt.getTime())?(returnAt.getTime()-startMs)/60000:0;
-        const valid=Number.isInteger(duration)&&duration>=1;
-        hidden.value=valid?String(duration/60):'';
-        const selected=$$('.duration-option',form);
-        selected.forEach(button=>{
-          const preset=Number(button.dataset.minutes);
-          const isSelected=button.hasAttribute('data-minutes')?stateDurationMode(form)!=='custom'&&preset===duration:stateDurationMode(form)==='custom';
-          button.setAttribute('aria-pressed',String(isSelected));
-        });
-        const message=$('[data-duration-message]',form),preview=$('[data-duration-preview]',form),submit=$('[type="submit"]',form);
-        preview.setAttribute('aria-invalid',String(!valid));
-        if(!valid)message.textContent='Choose a return time after departure.';
-        else message.textContent=`Planned return ${returnAt.toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})} · ${formatDurationMinutes(duration)} after departure`;
-        submit.disabled=!valid||state.loading;
-      }
-      function stateDurationMode(form) { return form.dataset.durationMode||'preset'; }
+function toast(msg, type) { const t = document.createElement('div'); t.className = 'toast ' + (type || ''); t.textContent = msg; $('#toasts').append(t); setTimeout(() => t.remove(), 4500); }
+async function run(btn, fn) {
+  if (btn.disabled) return;
+  const label = btn.textContent;
+  btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Please wait…';
+  try { return await fn(); }
+  catch (e) { toast(e.message, 'err'); }
+  finally { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = label; }
+}
+function modal(title, html, onOk, label = 'Save', cancel) {
+  const m = $('#modal'); m.hidden = false;
+  m.innerHTML = `<form class="dlg"><h3>${esc(title)}</h3><div>${html}</div><div class="dfoot"><button type="button" class="btn ghost" data-x>${onOk ? 'Cancel' : 'Close'}</button>${onOk ? `<button class="btn pri">${esc(label)}</button>` : ''}</div></form>`;
+  const f = $('form', m), close = () => { m.hidden = true; m.innerHTML = ''; };
+  $('[data-x]', f).onclick = () => { close(); cancel && cancel(); };
+  f.onsubmit = e => { e.preventDefault(); run($('.pri', f), async () => { if (await onOk(Object.fromEntries(new FormData(f))) !== false) close(); }); };
+  const i = $('input:not([readonly]),select', f); i && i.focus();
+}
+const confirmDlg = (msg, label = 'Confirm') => new Promise(r => modal('Please confirm', `<p>${esc(msg)}</p>`, async () => { r(true); }, label, () => r(false)));
+function csv(name, cols, rows) {
+  const q = v => { let s = String(v == null ? '' : v); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const t = [cols.map(c => q(c[0])).join(',')].concat(rows.map(r => cols.map(c => q(c[1](r))).join(','))).join('\r\n');
+  const a = document.createElement('a'), url = URL.createObjectURL(new Blob(['\ufeff' + t], {type: 'text/csv'}));
+  a.href = url; a.download = name + '-' + ymd(new Date()) + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function parseCsv(text) {
+  const source = String(text).replace(/^\uFEFF/, ''), rows = [];
+  let row = [], field = '', quoted = false;
+  for (let i = 0; i < source.length; i++) {
+    const c = source[i];
+    if (quoted) {
+      if (c === '"' && source[i + 1] === '"') { field += '"'; i++; }
+      else if (c === '"') quoted = false;
+      else field += c;
+    } else if (c === '"' && field === '') quoted = true;
+    else if (c === ',') { row.push(field); field = ''; }
+    else if (c === '\r' || c === '\n') {
+      if (c === '\r' && source[i + 1] === '\n') i++;
+      row.push(field);
+      if (row.some(value => value.trim())) rows.push(row);
+      row = []; field = '';
+    } else field += c;
+  }
+  if (quoted) throw new Error('CSV contains an unclosed quoted field.');
+  if (field || row.length) {
+    row.push(field);
+    if (row.some(value => value.trim())) rows.push(row);
+  }
+  return rows;
+}
 
-      async function loadData({silent=false}={}) {
-        if(!state.user||state.user.role==='student')return loadStudentData({silent});
-        if(state.user.role==='gatekeeper')return loadGateData({silent});
-        if(state.dataLoading)return;
-        if(!silent&&!state.movements.length){state.dataLoading=true;renderContent();}
-        const result=await api('getInitialData');
-        if(guardAuth(result))return;
-        state.dataLoading=false;
-        if(!result.ok){if(!state.movements.length)renderContent();toast(result.message||'Could not load register data.','error');return}
-        state.movements=Array.isArray(result.movements)?result.movements:[];
-        state.users=Array.isArray(result.users)?result.users:[];
-        state.stats=result.stats||{};
-        render();
-      }
-      async function loadGateData({silent=false}={}) {
-        if(!state.user||state.user.role!=='gatekeeper'||state.dataLoading)return;
-        if(!silent&&!state.movements.length){state.dataLoading=true;renderContent();}
-        const result=await api('getGateDesk');
-        if(guardAuth(result))return;
-        state.dataLoading=false;
-        if(!result.ok){if(!state.movements.length)renderContent();toast(result.message||'Could not load active gate passes.','error');return}
-        state.movements=Array.isArray(result.movements)?result.movements:[];
-        render();
-      }
-      async function loadStudentData({silent=false}={}) {
-        if(!state.user)return;
-        if(!silent){state.dataLoading=true;renderContent();}
-        const [status,history]=await Promise.all([api('getMyStatus'),api('getMyHistory')]);
-        if(guardAuth(status)||guardAuth(history))return;
-        state.dataLoading=false;
-        if(!status.ok||!history.ok){renderContent();toast(status.message||history.message||'Could not load your pass information.','error');return}
-        state.current=status.current||null;state.strikes=Number(status.strikes)||0;
-        state.history=Array.isArray(history.movements)?history.movements:[];state.historyStrikes=Number(history.strikes)||0;
-        render();
-      }
-      async function loadAnalytics() {
-        const result=await api('getAnalytics');
-        if(guardAuth(result))return;
-        if(!result.ok){toast(result.message||'Could not load analytics.','error');return}
-        state.analytics=result.analytics||{};
-        renderContent();
-      }
-      async function refreshAfterMutation({users=false,analytics=false}={}) {
-        const result=await api('getInitialData');
-        if(guardAuth(result))return;
-        if(!result.ok){toast(result.message||'Saved, but the latest data could not be refreshed.','error');return}
-        state.movements=result.movements||[];state.stats=result.stats||{};
-        if(users)state.users=result.users||[];
-        if(analytics)state.analytics=null;
-        render();
-        if(analytics&&state.tab==='analytics')await loadAnalytics();
-      }
-      function switchTab(tab) {
-        if(!navForUser().some(item=>item[0]===tab))return;
-        state.tab=tab;state.page=1;state.filters={q:'',status:'All',category:'All',role:'All'};
-        if(tab==='analytics'&&!state.analytics)render();
-        else render();
-        if(tab==='analytics')loadAnalytics();
-        if(tab==='history'&&state.user.role==='student'&&!state.history.length)loadStudentData();
-        if(tab==='gate'&&state.user.role==='gatekeeper')loadGateData({silent:true});
-        window.scrollTo({top:0,behavior:'smooth'});
-      }
-      async function login(form) {
-        const id=String(new FormData(form).get('id')||'').trim(),password=String(new FormData(form).get('password')||'');
-        if(!id||!password){state.error='Enter your campus ID and password.';render();return}
-        state.loading=true;state.error='';render();
-        const result=await api('login',{id,password});
-        state.loading=false;
-        if(!result.ok){state.error=result.message||'Unable to sign in.';render();return}
-        state.token=result.token;state.user=result.user;state.view='app';state.tab=result.user.role==='student'?'status':result.user.role==='gatekeeper'?'gate':'overview';saveSession();render();
-        if(state.user.role==='student')await loadStudentData();else if(state.user.role==='gatekeeper')await loadGateData();else await loadData();
-        startTimers();
-      }
-      async function logout(silent=false) {
-        stopGateScanner();
-        const token=state.token;
-        if(token&&!silent)await api('logout');
-        state.token='';state.user=null;state.view='login';state.movements=[];state.users=[];state.stats={};state.history=[];state.current=null;state.analytics=null;state.loading=false;state.dataLoading=false;
-        state.gatePass=null;state.gatePassCode='';state.gatePassError='';state.gateScanMessage='';state.gateLookupLoading=false;
-        clearInterval(state.refreshTimer);clearInterval(state.ageTimer);saveSession();render();
-        if(silent)toast('Your session expired. Please sign in again.','error');
-      }
-      async function createMovement(form) {
-        const fd=new FormData(form),studentId=String(fd.get('studentId')||'').trim(),studentName=String(fd.get('studentName')||'').trim();
-        const destination=String(fd.get('destination')||'').trim(),reason=String(fd.get('reason')||'').trim();
-        const departure=new Date();departure.setSeconds(0,0);form.dataset.startMs=String(departure.getTime());$('[name="departureAt"]',form).value=localInputValue(departure);
-        if(stateDurationMode(form)==='preset'){
-          const presetMinutes=Number(form.dataset.durationMinutes)||120;
-          $('[name="returnAt"]',form).value=localInputValue(new Date(departure.getTime()+presetMinutes*60000));
-        }
-        updateDurationUI(form);
-        const expectedDuration=Number($('[name="expectedDuration"]',form).value);
-        if(!studentName||!destination||!reason){toast('Add the student name, destination and reason.','error');return}
-        if(!Number.isFinite(expectedDuration)||expectedDuration<=0){toast('Choose a return time after departure.','error');return}
-        state.loading=true;updateDurationUI(form);
-        const submit=$('[type="submit"]',form);submit.innerHTML='<span class="spinner"></span> Creating pass';
-        const result=await api('logMovement',{studentId,studentName,destination,reason,category:fd.get('category'),expectedDuration,autoApprove:fd.get('autoApprove')?'1':'0'});
-        state.loading=false;
-        if(!result.ok){toast(result.message||'Could not create movement pass.','error');renderContent();return}
-        toast(result.movement&&result.movement.status==='Approved'?'Movement approved and logged.':'Request sent to approvals.', 'success');
-        switchTab(result.movement&&result.movement.status==='Approved'?'board':'approvals');
-        await refreshAfterMutation();
-      }
-      function openDecision(id,decision) {
-        const movement=state.movements.find(m=>m.movementId===id);
-        if(!movement)return;
-        state.modal={kind:'decision',data:{movementId:id,decision,name:movement.name,destination:movement.destination}};
-        renderModal();
-      }
-      async function submitDecision(form) {
-        const fd=new FormData(form);
-        const decision=String(fd.get('decision'));
-        const button=$('[type="submit"]',form);button.disabled=true;button.innerHTML='<span class="spinner"></span> Saving';
-        const result=await api('approveMovement',{movementId:fd.get('movementId'),decision,remarks:String(fd.get('remarks')||'').trim()});
-        if(guardAuth(result))return;
-        if(!result.ok){button.disabled=false;button.textContent=decision==='Approve'?'Approve pass':'Decline request';toast(result.message||'Could not update request.','error');return}
-        state.modal=null;renderModal();toast(decision==='Approve'?'Pass approved.':'Request declined.','success');await refreshAfterMutation();
-      }
-      function openReturn(id) {
-        const m=state.movements.find(item=>item.movementId===id);
-        if(!m)return;
-        const late=overdueInfo(m);
-        state.modal={kind:late?'late-return':'return',data:{movementId:id,name:m.name,destination:m.destination,lateBy:late&&late.label}};
-        renderModal();
-      }
-      async function submitReturn(form) {
-        const fd=new FormData(form),button=$('[type="submit"]',form);
-        button.disabled=true;button.innerHTML='<span class="spinner"></span> Recording';
-        const result=await api('markReturn',{movementId:fd.get('movementId'),lateReason:String(fd.get('lateReason')||'').trim()});
-        if(guardAuth(result))return;
-        if(result.requiresLateReason){
-          state.modal={kind:'late-return',data:{movementId:fd.get('movementId'),...state.modal.data}};
-          renderModal();return;
-        }
-        if(!result.ok){button.disabled=false;toast(result.message||'Could not record return.','error');return}
-        state.modal=null;renderModal();toast('Return recorded.','success');await refreshAfterMutation({analytics:state.user.role==='admin'});
-      }
-      async function submitGateAction(form) {
-        const fd=new FormData(form),action=String(form.dataset.gateAction),button=$('[type="submit"]',form);
-        button.disabled=true;button.innerHTML='<span class="spinner"></span> Recording';
-        const result=await api(action==='exit'?'gateConfirmExit':'gateConfirmReturn',{passCode:fd.get('passCode'),lateReason:String(fd.get('lateReason')||'').trim()});
-        if(guardAuth(result))return;
-        if(result.requiresLateReason){
-          state.modal={kind:'gate-return-late',data:{...state.modal.data,passCode:fd.get('passCode')}};
-          renderModal();return;
-        }
-        if(!result.ok){button.disabled=false;button.textContent=action==='exit'?'Confirm exit':'Confirm return';toast(result.message||'Could not update the gate record.','error');return}
-        state.modal=null;renderModal();toast(action==='exit'?'Exit verified and recorded.':'Return verified and recorded.','success');
-        clearGateScan(action==='exit'?'Exit recorded. Scan the same pass QR again when the student returns.':'Return recorded. This pass is complete.');
-        await refreshGateDeskPreservingScanner();
-        if(state.gateScanner)await startGateScanner();
-      }
-      function renderModal() {
-        if(!state.modal){modalHost.innerHTML='';return}
-        const {kind,data={}}=state.modal;
-        let body='';
-        if(kind==='decision'){
-          const isApprove=data.decision==='Approve';
-          body=`<h2>${isApprove?'Approve this pass?':'Decline this request?'}</h2><p class="modal-intro">${escapeHtml(data.name)} · ${escapeHtml(data.destination||'No destination')}</p>
-            <form data-form="decision"><input type="hidden" name="movementId" value="${escapeHtml(data.movementId)}"><input type="hidden" name="decision" value="${data.decision}">
-              <div class="field"><label for="decisionRemarks">Staff remarks <span class="muted">(optional)</span></label><textarea id="decisionRemarks" name="remarks" placeholder="Add a note for the register"></textarea></div>
-              <div class="modal-actions"><button class="btn" type="button" data-action="close-modal">Cancel</button><button class="btn ${isApprove?'btn-primary':'btn-danger'}" type="submit">${isApprove?'Approve pass':'Decline request'}</button></div></form>`;
-        }else if(kind==='return'||kind==='late-return'){
-          const late=kind==='late-return';
-          body=`<h2>${late?'Record a late return':'Mark student returned?'}</h2><p class="modal-intro">${escapeHtml(data.name)} · ${escapeHtml(data.destination||'No destination')}${late?`<br>Overdue by ${escapeHtml(data.lateBy||'')}`:''}</p>
-            <form data-form="return"><input type="hidden" name="movementId" value="${escapeHtml(data.movementId)}">${late?`<div class="field"><label for="lateReason">Reason for late return</label><textarea id="lateReason" name="lateReason" required placeholder="Record the reason before closing this pass"></textarea></div>`:''}
-              <div class="modal-actions"><button class="btn" type="button" data-action="close-modal">Cancel</button><button class="btn ${late?'btn-danger':'btn-primary'}" type="submit">${late?'Record reason & return':'Confirm return'}</button></div></form>`;
-        }else if(kind==='gate-exit'||kind==='gate-return'||kind==='gate-return-late'){
-          const exiting=kind==='gate-exit',late=kind==='gate-return-late';
-          body=`<h2>${exiting?'Verify student exit?':late?'Record a late gate return':'Verify student return?'}</h2><p class="modal-intro"><strong>${escapeHtml(data.name||'Student')}</strong> · ${escapeHtml(data.destination||'No destination')}<br>Pass ${escapeHtml(data.movementId||'')}${late?'<br>This pass is past its expected return time.':''}</p>
-            <form data-form="gate-action" data-gate-action="${exiting?'exit':'return'}"><input type="hidden" name="passCode" value="${escapeHtml(data.passCode||'')}">${late?`<div class="field"><label for="gateLateReason">Reason for late return</label><textarea id="gateLateReason" name="lateReason" required placeholder="Record the reason before closing this pass"></textarea></div>`:''}
-              <div class="modal-actions"><button class="btn" type="button" data-action="close-modal">Cancel</button><button class="btn ${late?'btn-danger':'btn-primary'}" type="submit">${exiting?'Confirm exit':late?'Record reason & return':'Confirm return'}</button></div></form>`;
-        }else if(kind==='user'){
-          const editing=!!data.id,admin=state.user.role==='admin';
-          const roles=['student','staff','gatekeeper',...(admin?['admin']:[])];
-          body=`<h2>${editing?'Edit person':'Add a person'}</h2><p class="modal-intro">${editing?'Update the campus directory entry.':'Create a campus directory or staff account.'}</p>
-            <form data-form="user"><input type="hidden" name="editing" value="${editing?'1':''}"><input type="hidden" name="id" value="${escapeHtml(data.id||'')}">
-              <div class="form-grid"><div class="field"><label for="userId">Campus ID</label><input id="userId" name="newId" ${editing?'disabled':''} value="${escapeHtml(data.id||'')}" required></div><div class="field"><label for="userRole">Role</label><select id="userRole" name="role">${roles.map(r=>`<option ${data.role===r?'selected':''}>${r}</option>`).join('')}</select></div>
-              <div class="field span-2"><label for="userName">Full name</label><input id="userName" name="name" value="${escapeHtml(data.name||'')}" required></div>
-              <div class="field"><label for="userClass">Class / department</label><input id="userClass" name="className" value="${escapeHtml(data.class||'')}"></div><div class="field"><label for="userPhone">Phone</label><input id="userPhone" name="phone" type="tel" value="${escapeHtml(data.phone||'')}"></div>
-              <div class="field span-2"><label for="userPassword">${editing?'New password (optional)':'Password'}</label><input id="userPassword" name="password" type="password" autocomplete="new-password"><span class="field-hint">Required for staff, gatekeeper and admin accounts. Leave blank to keep an existing password.</span></div></div>
-              <div class="modal-actions"><button class="btn" type="button" data-action="close-modal">Cancel</button><button class="btn btn-primary" type="submit">${editing?'Save changes':'Add person'}</button></div></form>`;
-        }else if(kind==='delete-user'){
-          body=`<h2>Remove this person?</h2><p class="modal-intro">This will permanently remove <strong>${escapeHtml(data.name||data.id)}</strong> (${escapeHtml(data.id)}) from the directory. This cannot be undone.</p><div class="modal-actions"><button class="btn" data-action="close-modal">Cancel</button><button class="btn btn-danger" data-action="confirm-delete" data-id="${escapeHtml(data.id)}">Remove person</button></div>`;
-        }else if(kind==='more'){
-          body=`<h2>More workspace</h2><p class="modal-intro">Choose a section to open.</p><div class="nav">${navForUser().filter(x=>!['overview','log','approvals','board','status','history'].includes(x[0])).map(([id,label,icon])=>`<button class="nav-item" data-action="tab-close" data-tab="${id}"><span class="nav-icon">${icon}</span>${label}</button>`).join('')}<button class="nav-item" data-action="theme-close"><span class="nav-icon">◐</span>Switch theme</button><button class="nav-item" data-action="logout"><span class="nav-icon">↗</span>Sign out</button></div>${installButtonMarkup('btn btn-soft btn-block more-install')}${state.user.role==='admin'?'<a class="developer-credit" href="https://wa.me/917306814004" target="_blank" rel="noopener noreferrer" aria-label="Contact ImDevops on WhatsApp">ImDevops</a>':''}`;
-        }else if(kind==='install-help'){
-          body=`<div class="install-dialog-brand"><img class="install-dialog-icon" src="https://i.postimg.cc/dQNpbgBh/SNEC-Logo-(2).png" alt=""><div><h2>Install Crescent SNEC</h2><p class="modal-intro">Add the campus register to your device for quick access.</p></div></div><ol class="install-instructions">${installInstructions().map(step=>`<li>${escapeHtml(step)}</li>`).join('')}</ol><p class="install-note">For installation, open this app from its secure campus web address in a supported browser. “Add to Home Screen” adds a shortcut on browsers that don’t offer automatic installation.</p><div class="modal-actions"><button class="btn btn-primary" type="button" data-action="close-modal">Got it</button></div>`;
-        }
-        modalHost.innerHTML=`<div class="modal-layer" data-action="backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalHeading"><button class="modal-close" type="button" data-action="close-modal" aria-label="Close dialog">×</button><div id="modalContent">${body}</div></section></div>`;
-        const heading=$('#modalContent h2');if(heading)heading.id='modalHeading';
-        const first=$('#modalContent input:not([type=hidden]):not(:disabled),#modalContent textarea,#modalContent select');if(first)setTimeout(()=>first.focus(),30);
-      }
-      async function saveUser(form) {
-        const fd=new FormData(form),editing=fd.get('editing')==='1',role=String(fd.get('role')),password=String(fd.get('password')||'');
-        const id=editing?String(fd.get('id')):String(fd.get('newId')||'').trim();
-        if(!id||!String(fd.get('name')||'').trim()){toast('Campus ID and name are required.','error');return}
-        if(!editing&&['staff','admin','gatekeeper'].includes(role)&&!password){toast('Staff, gatekeeper and admin accounts need a password.','error');return}
-        const button=$('[type="submit"]',form);button.disabled=true;button.innerHTML='<span class="spinner"></span> Saving';
-        const payload={id,name:String(fd.get('name')).trim(),role,className:String(fd.get('className')||'').trim(),phone:String(fd.get('phone')||'').trim(),password};
-        const result=await api(editing?'updateUser':'addUser',payload);
-        if(guardAuth(result))return;
-        if(!result.ok){button.disabled=false;button.textContent=editing?'Save changes':'Add person';toast(result.message||'Could not save person.','error');return}
-        state.modal=null;renderModal();toast(editing?'Person updated.':'Person added.','success');await refreshAfterMutation({users:true});
-      }
-      async function deleteUser(id,button) {
-        button.disabled=true;button.textContent='Removing';
-        const result=await api('deleteUser',{id});
-        if(guardAuth(result))return;
-        if(!result.ok){button.disabled=false;button.textContent='Remove person';toast(result.message||'Could not remove person.','error');return}
-        state.modal=null;renderModal();toast('Person removed.','success');await refreshAfterMutation({users:true});
-      }
-      async function changePassword(form) {
-        const fd=new FormData(form),newPassword=String(fd.get('newPassword')||'');
-        if(newPassword.length<4){toast('New password must be at least 4 characters.','error');return}
-        const button=$('[type="submit"]',form);button.disabled=true;button.innerHTML='<span class="spinner"></span> Updating';
-        const result=await api('changePassword',{oldPassword:fd.get('oldPassword'),newPassword});
-        if(guardAuth(result))return;
-        if(!result.ok){button.disabled=false;button.textContent='Update password';toast(result.message||'Could not update password.','error');return}
-        form.reset();button.disabled=false;button.textContent='Update password';toast('Password updated successfully.','success');
-      }
-      function exportCsv() {
-        const rows=filteredMovements(state.movements);
-        if(!rows.length){toast('There are no matching records to export.','error');return}
-        const headers=[['MovementID','movementId'],['UserID','userId'],['Name','name'],['Role','role'],['Class','class'],['Category','category'],['Reason','reason'],['Destination','destination'],['TimeOut','timeOut'],['ExpectedReturn','expectedReturn'],['GateOutAt','gateOutAt'],['GateOutBy','gateOutBy'],['GateInAt','gateInAt'],['GateInBy','gateInBy'],['TimeIn','timeIn'],['Status','status'],['ApprovedBy','approvedBy'],['Remarks','remarks'],['LateReason','lateReason'],['LoggedBy','loggedBy']];
-        const cell=value=>{let text=String(value??'');if(/^[\u0000-\u0020]*[=+\-@]/.test(text))text="'"+text;return `"${text.replace(/"/g,'""')}"`};
-        const csv='\uFEFF'+[headers.map(([label])=>cell(label)).join(','),...rows.map(m=>headers.map(([,key])=>cell(m[key])).join(','))].join('\r\n');
-        const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');
-        link.href=url;link.download=`crescent-movement-ledger-${new Date().toISOString().slice(0,10)}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-        toast(`Exported ${rows.length} filtered record${rows.length===1?'':'s'}.`,'success');
-      }
-      function startTimers() {
-        clearInterval(state.refreshTimer);clearInterval(state.ageTimer);
-        state.refreshTimer=setInterval(()=>{if(state.view==='app'&&navigator.onLine){if(state.user.role==='student')loadStudentData({silent:true});else if(state.user.role==='gatekeeper'){if(!state.gateScannerActive&&!state.gatePassCode)loadGateData({silent:true})}else loadData({silent:true})}},30000);
-        state.ageTimer=setInterval(()=>{
-          $$('[data-overdue]').forEach(node=>{
-            const due=Number(node.dataset.overdue),diff=Date.now()-due;
-            if(diff<=0)return;
-            const s=Math.floor(diff/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60,pad=n=>String(n).padStart(2,'0');
-            node.textContent=`${d}d ${pad(h)}h ${pad(m)}m ${pad(sec)}s`;
-          });
-        },1000);
-      }
-      function resetFilters() {state.filters={q:'',status:'All',category:'All',role:'All'};state.page=1;renderContent()}
+/* ===== API service (Apps Script: POST as text/plain avoids CORS preflight; redirects are followed) ===== */
+async function api(action, payload = {}, method = 'POST') {
+  if (API_BASE_URL.indexOf('PASTE_') === 0) throw new Error('Set API_BASE_URL in this HTML file to your Web App URL');
+  const body = Object.assign({}, payload, {action, v: '1', token: S.token});
+  const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 30000);
+  try {
+    let res;
+    if (method === 'GET') {
+      const q = new URLSearchParams(); Object.keys(body).forEach(k => body[k] !== '' && body[k] != null && q.set(k, body[k]));
+      res = await fetch(API_BASE_URL + '?' + q, {redirect: 'follow', signal: controller.signal});
+    } else {
+      res = await fetch(API_BASE_URL, {method: 'POST', redirect: 'follow', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(body), signal: controller.signal});
+    }
+    let j;
+    try { j = await res.json(); }
+    catch (e) { if (controller.signal.aborted) throw e; throw new Error('The server sent an unreadable response. Check the Web App deployment.'); }
+    if (!j.success) {
+      if (action !== 'login' && (j.error === 'TOKEN_EXPIRED' || j.error === 'AUTH_REQUIRED')) signOut(j.message);
+      throw new Error(j.message || 'Request failed');
+    }
+    return j.data;
+  } catch (e) {
+    if (e.name === 'AbortError') throw new Error('The server took too long to respond. Check your connection and try again.');
+    if (e.message === 'The server sent an unreadable response. Check the Web App deployment.' || e.message === 'Request failed') throw e;
+    throw e instanceof TypeError ? new Error('Cannot reach the server. Check your connection and try again.') : e;
+  } finally { clearTimeout(timeout); }
+}
 
-      document.addEventListener('click',async event=>{
-        const button=event.target.closest('[data-action]');if(!button)return;
-        const action=button.dataset.action;
-        if(action==='tab'||action==='tab-close'){state.modal=null;renderModal();switchTab(button.dataset.tab)}
-        else if(action==='more'){state.modal={kind:'more'};renderModal()}
-        else if(action==='theme'||action==='theme-close'){state.theme=state.theme==='dark'?'light':'dark';applyTheme();if(action==='theme-close')state.modal=null;render()}
-        else if(action==='logout')await logout();
-        else if(action==='install')await installApp();
-        else if(action==='refresh'){if(state.user.role==='student')await loadStudentData();else if(state.user.role==='gatekeeper')await loadGateData();else await loadData()}
-        else if(action==='clearFilters')resetFilters();
-        else if(action==='page'){const page=Number(button.dataset.page);if(Number.isInteger(page)&&page>0){state.page=page;renderContent()}}
-        else if(action==='preset'){const form=button.closest('[data-form="movement"]');if(form){form.dataset.durationMode='preset';updateDurationUI(form,Number(button.dataset.minutes))}}
-        else if(action==='preset-custom'){const form=button.closest('[data-form="movement"]');if(form){form.dataset.durationMode='custom';$('[name="returnAt"]',form).focus();updateDurationUI(form)}}
-        else if(action==='decision')openDecision(button.dataset.id,button.dataset.decision);
-        else if(action==='return')openReturn(button.dataset.id);
-        else if(action==='scan-start')await startGateScanner();
-        else if(action==='scan-stop'){pauseGateScanner();const status=$('#gateScanStatus');if(status)status.textContent='Camera stopped. Enter a pass code or start the camera again.'}
-        else if(action==='gate-scan-confirm')openGateScanAction();
-        else if(action==='gate-scan-clear')clearGateScan();
-        else if(action==='copy-pass-code')await copyPassCode();
-        else if(action==='close-modal'){state.modal=null;renderModal()}
-        else if(action==='backdrop'&&event.target===button){state.modal=null;renderModal()}
-        else if(action==='add-user'){state.modal={kind:'user',data:{}};renderModal()}
-        else if(action==='edit-user'){const user=state.users.find(u=>u.id===button.dataset.id);if(user){state.modal={kind:'user',data:user};renderModal()}}
-        else if(action==='delete-user'){const user=state.users.find(u=>u.id===button.dataset.id);state.modal={kind:'delete-user',data:user||{id:button.dataset.id}};renderModal()}
-        else if(action==='confirm-delete')await deleteUser(button.dataset.id,button);
-        else if(action==='export')exportCsv();
-        else if(action==='analytics-refresh'){state.analytics=null;await loadAnalytics()}
-        else if(action==='print')window.print();
-      });
-      document.addEventListener('input',event=>{
-        const target=event.target;
-        if(target.matches('[name="returnAt"]')){const form=target.closest('[data-form="movement"]');if(form){form.dataset.durationMode='custom';updateDurationUI(form)}return}
-        if(target.matches('[data-student-lookup]')){
-          const id=target.value.trim(),match=state.users.find(u=>u.role==='student'&&String(u.id).toLowerCase()===id.toLowerCase()),name=$('[data-student-name]'),hint=$('#studentHint');
-          if(match){name.value=match.name;name.dataset.autofilled='1';hint.textContent=`Matched ${match.name}${match.class?` · ${match.class}`:''}`;hint.style.color='var(--green)'}
-          else{if(name.dataset.autofilled==='1')name.value='';name.dataset.autofilled='';hint.textContent=id?'No matching student ID. You may enter a name manually.':'';hint.style.color='var(--gold)'}
-          return;
-        }
-        if(target.matches('[data-filter]')){
-          const key=target.dataset.filter;state.filters[key]=target.value;state.page=1;
-          clearTimeout(state._filterTimer);state._filterTimer=setTimeout(()=>renderContent(key),target.tagName==='SELECT'?0:180);
-        }
-      });
-      document.addEventListener('submit',async event=>{
-        const form=event.target.closest('[data-form]');if(!form)return;
-        event.preventDefault();
-        if(form.dataset.form==='login')await login(form);
-        else if(form.dataset.form==='movement')await createMovement(form);
-        else if(form.dataset.form==='scan-pass'){const code=new FormData(form).get('passCode');form.reset();await lookupGatePass(code)}
-        else if(form.dataset.form==='decision')await submitDecision(form);
-        else if(form.dataset.form==='return')await submitReturn(form);
-        else if(form.dataset.form==='gate-action')await submitGateAction(form);
-        else if(form.dataset.form==='user')await saveUser(form);
-        else if(form.dataset.form==='password')await changePassword(form);
-      });
-      document.addEventListener('keydown',event=>{
-        if(event.key==='Escape'&&state.modal){state.modal=null;renderModal()}
-      });
-      window.addEventListener('online',()=>{setOnline();toast('Connection restored.','success');if(state.view==='app'){if(state.user.role==='student')loadStudentData({silent:true});else if(state.user.role==='gatekeeper')loadGateData({silent:true});else loadData({silent:true})}});
-      window.addEventListener('offline',()=>{setOnline();toast('You are offline.','error')});
-      window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();state.installPrompt=event});
-      window.addEventListener('appinstalled',()=>{state.installPrompt=null;$$('[data-action="install"]').forEach(button=>button.remove());toast('Crescent SNEC was installed.','success')});
-      applyTheme();loadSession();render();setOnline();
-      if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
-        navigator.serviceWorker.register('./service-worker.js').catch(error=>console.warn('App installation support could not register its offline shell.',error));
-      }
-      if(state.view==='app'){if(state.user.role==='student')loadStudentData();else if(state.user.role==='gatekeeper')loadGateData();else loadData();startTimers()}
+/* ===== Auth ===== */
+function signOut(msg) {
+  S.token = S.user = S.cfg = null;
+  try { sessionStorage.removeItem('snec'); } catch (e) { console.warn('Could not clear the saved session:', e); }
+  clearInterval(timer); $('#app').hidden = true; $('#login').hidden = false; $('#lerr').textContent = msg || '';
+}
+$('#lf').onsubmit = e => { e.preventDefault(); const f = e.target; run($('button', f), async () => {
+  try {
+    const d = await api('login', {username: f.username.value, password: f.password.value}); S.token = d.token; S.user = d.user;
+    try { sessionStorage.setItem('snec', JSON.stringify({token: d.token, user: d.user})); }
+    catch (x) { console.warn('Could not persist the session for this tab:', x); }
+    f.password.value = ''; await start();
+  }
+  catch (x) { $('#lerr').textContent = x.message; }
+}); };
+$('#out').onclick = async () => { try { await api('logout'); } catch (e) {} signOut(); };
+async function start() {
+  S.cfg = await api('getSettings', {}, 'GET');
+  $('#login').hidden = true; $('#app').hidden = false; $('#who').textContent = S.user.fullName + ' (' + S.user.role + ')';
+  $('#nav').innerHTML = NAV.filter(n => n[2].includes(S.user.role)).map(n => `<a href="#${n[0]}" data-v="${n[0]}">${n[1]}</a>`).join('');
+  render();
+}
 
-      // ---- PWA: inline manifest + icons generated from the logo ----
-      (function () {
-        const LOGO = 'https://i.postimg.cc/dQNpbgBh/SNEC-Logo-(2).png';
-        const base = location.href.split('#')[0].split('?')[0];
-        function icon(img, size, pad) {
-          const c = document.createElement('canvas');
-          c.width = c.height = size;
-          const x = c.getContext('2d');
-          x.fillStyle = '#ffffff';
-          x.fillRect(0, 0, size, size);
-          const inner = size * (1 - 2 * pad);
-          const r = Math.min(inner / img.naturalWidth, inner / img.naturalHeight);
-          const w = img.naturalWidth * r, h = img.naturalHeight * r;
-          x.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
-          return c.toDataURL('image/png');
-        }
-        function attach(icons) {
-          const manifest = {
-            id: base, name: 'Crescent SNEC · Movement Register', short_name: 'Crescent SNEC',
-            description: 'Crescent SNEC campus movement register',
-            start_url: base, scope: base.replace(/[^/]*$/, ''), display: 'standalone',
-            background_color: '#f4f3ec', theme_color: '#244b5a', icons
-          };
-          const url = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
-          let link = document.querySelector('link[rel="manifest"]');
-          if (!link) { link = document.createElement('link'); link.rel = 'manifest'; document.head.appendChild(link); }
-          link.href = url;
-        }
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => {
-          try {
-            const i192 = icon(img, 192, .08), i512 = icon(img, 512, .08), iMask = icon(img, 512, .2);
-            const apple = document.querySelector('link[rel="apple-touch-icon"]');
-            if (apple) apple.href = icon(img, 180, .08);
-            attach([
-              { src: i192, sizes: '192x192', type: 'image/png', purpose: 'any' },
-              { src: i512, sizes: '512x512', type: 'image/png', purpose: 'any' },
-              { src: iMask, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
-            ]);
-          } catch (e) { attach([{ src: LOGO, sizes: '512x512', type: 'image/png' }]); }
-        };
-        img.onerror = () => attach([{ src: LOGO, sizes: '512x512', type: 'image/png' }]);
-        img.src = LOGO;
-      })();
-    })();
-  </script>
+/* ===== Layout ===== */
+let th = 'light';
+try { th = localStorage.getItem('snec-theme') || th; } catch (e) { console.warn('Theme preference storage is unavailable:', e); }
+document.documentElement.dataset.theme = th; $('#theme').textContent = th === 'dark' ? 'Light mode' : 'Dark mode';
+$('#theme').onclick = () => {
+  const n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = n; $('#theme').textContent = n === 'dark' ? 'Light mode' : 'Dark mode';
+  try { localStorage.setItem('snec-theme', n); } catch (e) { console.warn('Could not save the theme preference:', e); }
+};
+function closeMobileNav() {
+  $('#side').classList.remove('open'); $('#nav-scrim').hidden = true; $('#menu').setAttribute('aria-expanded', 'false');
+}
+$('#menu').onclick = () => {
+  if (innerWidth <= 860) {
+    const open = !$('#side').classList.contains('open');
+    $('#side').classList.toggle('open', open); $('#nav-scrim').hidden = !open; $('#menu').setAttribute('aria-expanded', String(open));
+  } else $('#app').classList.toggle('min');
+};
+$('#nav-scrim').onclick = closeMobileNav;
+addEventListener('keydown', e => { if (e.key === 'Escape') closeMobileNav(); });
+addEventListener('hashchange', () => S.user && render());
+function showConnection() {
+  const online = navigator.onLine, e = $('#connection');
+  e.textContent = online ? 'Online' : 'Offline';
+  e.classList.toggle('offline', !online);
+}
+addEventListener('online', showConnection); addEventListener('offline', showConnection); showConnection();
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; $('#install').hidden = false; });
+$('#install').onclick = async () => {
+  if (!installPrompt) return;
+  await installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null; $('#install').hidden = true;
+};
+// Service workers must be registered from a separate same-origin script file.
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('./service-worker.js').catch(e => {
+  console.error('PWA service worker registration failed:', e);
+  toast('Install and offline support could not load. Use the deployed HTTPS app.', 'err');
+});
+async function stopGateScanner() {
+  if (!gateScanner) return;
+  try {
+    if (gateScannerRunning) await gateScanner.stop();
+    gateScanner.clear();
+  } catch (e) { console.error('Unable to stop QR scanner:', e); }
+  gateScanner = null; gateScannerRunning = false;
+}
+
+/* ===== Shared components ===== */
+const empty = t => `<div class="empty">${esc(t)}</div>`;
+const badge = s => `<span class="b ${esc(s)}">${esc(s)}</span>`;
+const sel = (name, label, opts) => `<label>${label}<select name="${name}"><option value="">All</option>${opts.map(o => `<option>${esc(o)}</option>`).join('')}</select></label>`;
+function table(cols, rows, rc) {
+  if (!rows.length) return empty('Nothing to show yet.');
+  return `<div class="tw"><table><thead><tr>${cols.map(c => `<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr class="${rc ? rc(r) : ''}">${cols.map(c => `<td>${c[1](r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function pager(el, r, fn) {
+  const pages = Math.max(1, Math.ceil(r.total / r.pageSize));
+  el.innerHTML = `<span>${r.total} records, page ${r.page} of ${pages}</span><button class="btn sm" ${r.page < 2 ? 'disabled' : ''}>Previous</button><button class="btn sm" ${r.page >= pages ? 'disabled' : ''}>Next</button>`;
+  const [a, b] = el.querySelectorAll('button'); a.onclick = () => fn(r.page - 1); b.onclick = () => fn(r.page + 1);
+}
+function canCancel(m) { return S.user.role === 'Admin' || (S.user.role === 'Teacher' && m.IssuedByID === S.user.userId); }
+function actions(m) {
+  let h = '';
+  if (m.Status === 'Outside' && S.user.role !== 'Security') h += `<button class="btn sm pri" data-a="return" data-id="${m.MovementID}">Return</button> `;
+  if (m.Status === 'Pending' && S.user.role === 'Admin') h += `<button class="btn sm pri" data-a="approve" data-id="${m.MovementID}">Approve</button> `;
+  if ((m.Status === 'Outside' || m.Status === 'Pending') && canCancel(m)) h += `<button class="btn sm bad" data-a="cancel" data-id="${m.MovementID}">Cancel</button> `;
+  return h + `<button class="btn sm" data-a="pass" data-id="${m.MovementID}">Pass</button>`;
+}
+function mvTable(rows, o = {}) {
+  rows.forEach(m => S.rows[m.MovementID] = m);
+  const base = [['Student', m => esc(m.StudentName)], ['ID', m => esc(m.StudentID)], ['Class', m => esc(m.Class + ' ' + m.Division)], ['Destination', m => esc(m.Destination)], ['Purpose', m => esc(m.Purpose)], ['Issued by', m => esc(m.IssuedBy)]];
+  const cols = o.hist
+    ? base.concat([['Date', m => esc(m.IssueDate)], ['Out', m => tm(m.IssueTime)], ['Returned', m => tm(m.ActualReturnTime)], ['Duration', m => m.DurationMin === '' ? '-' : dur(+m.DurationMin)], ['Exit gate', m => esc(m.GateExitGate || '-')], ['Exit checked', m => tm(m.GateExitAt)], ['Entry gate', m => esc(m.GateEntryGate || '-')], ['Entry checked', m => tm(m.GateEntryAt)], ['Status', m => badge(m.DisplayStatus)], ['', m => `<button class="btn sm" data-a="pass" data-id="${m.MovementID}">Pass</button>`]])
+    : base.concat([['Out', m => tm(m.IssueTime)], ['Expected', m => tm(m.ExpectedReturnTime)], ['Elapsed', m => m.Status === 'Outside' ? dur(mins(m.IssueTime)) : '-'], ['Status', m => badge(m.DisplayStatus)], ['Action', actions]]);
+  return table(cols, rows, m => m.IsOverdue ? 'late' : '');
+}
+function pass(m) {
+  const w = window.open('', '_blank', 'width=520,height=700'); if (!w) return toast('Allow pop-ups to print the pass', 'err');
+  const rows = [['Pass no.', m.MovementID], ['Student', m.StudentName], ['Student ID', m.StudentID], ['Class', m.Class + ' ' + m.Division], ['Category', m.MovementType], ['Destination', m.Destination], ['Purpose', m.Purpose], ['Issued by', m.IssuedBy], ['Issued at', new Date(m.IssueTime).toLocaleString()], ['Return by', new Date(m.ExpectedReturnTime).toLocaleString()], ['Status', m.DisplayStatus]];
+  w.document.write(`<title>Movement pass</title><style>body{font:15px system-ui;padding:24px}.hd{text-align:center}img{height:72px}.cn{font-weight:700;font-size:17px;margin:4px 0 0}h2{margin:6px 0 14px;font-size:16px}table{width:100%;border-collapse:collapse}td{padding:7px 4px;border-bottom:1px solid #ccc}td:first-child{color:#555;width:36%}</style><div class="hd"><img src="${LOGO}" alt=""><p class="cn">${esc(COLLEGE)}</p><h2>Student movement pass</h2></div><table>${rows.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table><p style="margin-top:44px">Staff signature: ____________________</p><script>onload=()=>setTimeout(print,400)<\/script>`);
+  w.document.close();
+}
+$('#view').addEventListener('click', async e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a, m = S.rows[b.dataset.id]; if (!m) return;
+  if (a === 'pass') return pass(m);
+  const verb = {return: 'Record the return of', cancel: 'Cancel the movement of', approve: 'Approve the movement of'}[a];
+  if (!(await confirmDlg(verb + ' ' + m.StudentName + '?'))) return;
+  run(b, async () => { const r = await api({return: 'returnStudent', cancel: 'cancelMovement', approve: 'approveMovement'}[a], {movementId: m.MovementID}); toast(a === 'return' ? 'Returned after ' + dur(r.durationMin) : a === 'cancel' ? 'Movement cancelled' : 'Movement approved', 'ok'); render(); });
+});
+
+/* ===== Router ===== */
+async function render() {
+  await stopGateScanner();
+  clearInterval(timer);
+  const id = location.hash.slice(1) || 'dashboard', item = NAV.find(n => n[0] === id && n[2].includes(S.user.role)) || NAV[0];
+  $('#title').textContent = item[1]; closeMobileNav();
+  document.title = item[1] + ' | ' + COLLEGE;
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === item[0]));
+  const el = $('#view'); el.innerHTML = '<div class="sk"></div><div class="sk"></div><div class="sk"></div>';
+  try { await VIEWS[item[0]](el); } catch (e) { el.innerHTML = `<div class="card empty">${esc(e.message)}<br><br><button class="btn" onclick="render()">Try again</button></div>`; }
+}
+
+/* ===== Dashboard ===== */
+async function vDash(el) {
+  const d = await api('getDashboard', {}, 'GET'), k = d.kpi;
+  const cards = [['Total students', k.total], ['Currently outside', k.outside], ['Currently in class', k.inClass], ['Active permissions', k.active], ["Today's movements", k.today], ['Overdue', k.overdue, k.overdue > 0]];
+  const hour = new Date().getHours(), greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const firstName = esc(S.user.fullName.split(/\s+/)[0]), quick = S.user.role === 'Security' ? ['Open gate check', '#gate'] : ['Issue movement', '#new'];
+  el.innerHTML = `<section class="page-intro"><div><span class="eyebrow">Campus snapshot</span><h3>${greeting}, ${firstName}</h3><p>${new Date().toLocaleDateString(undefined, {weekday: 'long', month: 'long', day: 'numeric'})} · Live movement overview</p></div><a class="btn pri" href="${quick[1]}">${quick[0]}</a></section>` +
+    (k.overdue ? `<div class="alertbar" role="alert">${k.overdue} student${k.overdue > 1 ? 's are' : ' is'} overdue. Check the list below.</div>` : '') +
+    `<div class="kpis">${cards.map(c => `<div class="card kpi ${c[2] ? 'alert' : ''}"><span>${c[0]}</span><b>${c[1]}</b></div>`).join('')}</div>
+    <div class="grid2"><div class="card"><h3>Movements by hour today</h3><canvas id="ch" height="150"></canvas></div>
+    <div class="card"><h3>Class-wise today</h3>${d.byClass.length ? d.byClass.map(c => `<div class="bar"><span>${esc(c.k)}</span><i style="width:${c.n / d.byClass[0].n * 100}%"></i><em>${c.n}</em></div>`).join('') : empty('No movements yet today.')}</div></div>
+    <div class="card"><h3>Currently outside</h3>${mvTable(d.outside)}</div><div class="card"><h3>Recent movements</h3>${mvTable(d.recent)}</div>`;
+  if (window.Chart) new Chart($('#ch'), {type: 'bar', data: {labels: d.hourly.map((_, i) => i + ':00'), datasets: [{data: d.hourly, backgroundColor: '#c99a2e', borderRadius: 4}]}, options: {plugins: {legend: {display: false}}, scales: {y: {beginAtZero: true, ticks: {precision: 0}}}}});
+}
+
+/* ===== New movement ===== */
+async function vNew(el) {
+  const loc = new Date(Date.now() + 15 * 6e4 - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+  el.innerHTML = `<form class="card form" id="mf" style="max-width:860px"><label>Find student<div class="sres"><input id="sq" placeholder="Type a name or student ID" autocomplete="off"><div id="sres" hidden></div></div></label>
+  <div class="row3"><label>Student name<input id="sn" readonly placeholder="Select a student"></label><label>Student ID<input name="studentId" id="sid" readonly required></label><label>Class and division<input id="sc" readonly></label></div>
+  <div class="row3"><label>Category<select name="movementType" id="mt">${S.cfg.types.map(t => `<option>${esc(t)}</option>`).join('')}</select></label><label>Destination<input name="destination" id="md" required maxlength="100"></label><label>Expected return<input type="datetime-local" name="expectedReturn" value="${loc}" required></label></div>
+  <label>Purpose<input name="purpose" required maxlength="200"></label>
+  <div class="row3"><label>Issued by<input value="${esc(S.user.fullName)}" readonly></label><label>Issue time<input value="${new Date().toLocaleString()}" readonly></label><label>Remarks<input name="remarks" maxlength="300"></label></div>
+  <p class="muted" id="need"></p><button class="btn pri">Issue permission</button></form>`;
+  const mt = $('#mt'), md = $('#md'), need = () => { $('#need').textContent = S.user.role !== 'Admin' && S.cfg.approvalTypes.includes(mt.value) ? 'This category needs administrator approval before the student leaves.' : ''; };
+  const dest = () => { md.value = mt.value === 'Other' ? '' : mt.value; need(); }; mt.onchange = dest; dest();
+  let tmr; $('#sq').oninput = e => { clearTimeout(tmr); const q = e.target.value.trim(), box = $('#sres'); if (q.length < 2) { box.hidden = true; return; }
+    tmr = setTimeout(async () => { try { const r = await api('getStudents', {q, pageSize: 8}, 'GET'); box.hidden = false; box.innerHTML = r.items.length ? r.items.map(s => `<button type="button" data-id="${esc(s.StudentID)}" data-n="${esc(s.FullName)}" data-c="${esc(s.Class + ' ' + s.Division)}" ${s.CurrentState === 'Outside' ? 'disabled' : ''}>${esc(s.FullName)}, ${esc(s.StudentID)}, ${esc(s.Class + ' ' + s.Division)}${s.CurrentState === 'Outside' ? ' (outside)' : ''}</button>`).join('') : '<div class="empty">No matching students</div>'; } catch (x) { toast(x.message, 'err'); } }, 250); };
+  $('#sres').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('#sid').value = b.dataset.id; $('#sn').value = b.dataset.n; $('#sc').value = b.dataset.c; $('#sq').value = ''; $('#sres').hidden = true; };
+  $('#mf').onsubmit = e => { e.preventDefault(); const f = e.target; if (!f.studentId.value) return toast('Select a student first', 'err');
+    run($('.pri', f), async () => { const p = Object.fromEntries(new FormData(f)); p.expectedReturn = new Date(p.expectedReturn).toISOString(); const r = await api('createMovement', p); toast(r.status === 'Pending' ? 'Sent for approval' : 'Permission issued', 'ok'); location.hash = 'live'; }); };
+}
+
+/* ===== Live monitoring ===== */
+async function vLive(el) {
+  el.innerHTML = `<div class="card"><div class="tools"><input id="lq" placeholder="Search name or ID"><select id="ls"><option value="">All statuses</option><option>Outside</option><option>Overdue</option><option>Pending</option></select><button class="btn sm" id="live-refresh" type="button">Refresh</button><span class="muted" id="lu" aria-live="polite"></span></div><div id="lt"></div></div>`;
+    let rows = [], loading = false; const draw = () => { const lt = $('#lt'); if (!lt) return; const q = $('#lq').value.toLowerCase(), s = $('#ls').value;
+    lt.innerHTML = mvTable(rows.filter(m => (!q || (m.StudentName + m.StudentID).toLowerCase().includes(q)) && (!s || m.DisplayStatus === s))); };
+  const load = async () => {
+    if (loading) return;
+    const lu = $('#lu'); if (!lu) return;
+    loading = true; lu.classList.remove('error'); lu.textContent = 'Updating…';
+    try {
+      rows = (await api('getActiveMovements', {}, 'GET')).items;
+      const l = $('#lu'); if (!l) return;
+      l.textContent = 'Updated ' + new Date().toLocaleTimeString(); draw();
+    } catch (e) {
+      const l = $('#lu'); if (l) { l.classList.add('error'); l.textContent = 'Refresh failed: ' + e.message; }
+      throw e;
+    } finally { loading = false; }
+  };
+  const refresh = () => load().catch(e => console.error('Live monitoring refresh failed:', e));
+  $('#live-refresh').onclick = refresh;
+  $('#lq').oninput = draw; $('#ls').onchange = draw; await load();
+  timer = setInterval(() => { if (!document.hidden) refresh(); }, S.cfg.pollIntervalSec * 1000);
+}
+
+/* ===== QR and gate confirmation ===== */
+async function vGate(el) {
+  el.innerHTML = `<div class="card" style="max-width:760px"><h3>Gate verification</h3><p class="muted">Scan the student's QR code or enter their student ID. Confirm each exit and entry at the gate.</p>
+    <div class="row3"><label>Gate name<input id="gate-name" value="Main Gate" maxlength="80" required></label><div><button class="btn pri" id="gate-scan" type="button">Scan student QR</button> <button class="btn" id="gate-stop" type="button" hidden>Stop camera</button></div></div>
+    <div id="gate-reader" hidden></div><form id="gate-lookup" class="tools"><input id="gate-student-id" placeholder="Student ID" maxlength="40" required><button class="btn" type="submit">Find student</button></form>
+    <div id="gate-result" aria-live="polite"></div></div>`;
+  const result = $('#gate-result'), idInput = $('#gate-student-id');
+  const lookup = async id => {
+    if (!id.trim()) return;
+    result.innerHTML = '<div class="empty">Looking up student...</div>';
+    try {
+      const d = await api('getGateStudent', {studentId: id.trim()}, 'GET'), s = d.student, m = d.movement;
+      const details = `<p><b>${esc(s.FullName)}</b> · ${esc(s.StudentID)} · ${esc(s.Class)} ${esc(s.Division)}</p>${s.Status !== 'Active' ? '<div class="alertbar">This student record is inactive.</div>' : ''}`;
+      if (!m) { result.innerHTML = `<div class="card">${details}<p>No pending or active movement permission was found.</p></div>`; return; }
+      const state = m.Status === 'Pending' ? '<div class="alertbar">Permission is awaiting approval. Do not allow exit.</div>' : '';
+      const move = `<p>Destination: <b>${esc(m.Destination)}</b><br>Purpose: ${esc(m.Purpose)}<br>Issued by: ${esc(m.IssuedBy)}<br>Expected return: ${esc(new Date(m.ExpectedReturnTime).toLocaleString())}</p><p>Status: ${badge(m.DisplayStatus)}${m.GateExitAt ? ` · Exit: ${esc(m.GateExitGate)} at ${esc(new Date(m.GateExitAt).toLocaleString())}` : ''}${m.GateEntryAt ? ` · Entry: ${esc(m.GateEntryGate)} at ${esc(new Date(m.GateEntryAt).toLocaleString())}` : ''}</p>`;
+      const actions = m.Status !== 'Outside' || s.Status !== 'Active' ? '' :
+        `${!m.GateExitAt ? `<button class="btn pri" data-gate="EXIT" data-movement-id="${esc(m.MovementID)}">Confirm exit</button> ` : ''}${!m.GateEntryAt ? `<button class="btn" data-gate="ENTRY" data-movement-id="${esc(m.MovementID)}">Confirm entry</button>${!m.GateExitAt ? '<p class="muted">No exit confirmation is recorded for this movement.</p>' : ''}` : '<p class="muted">Entry has been confirmed; movement is closed.</p>'}`;
+      result.innerHTML = `<div class="card">${details}${state}${move}<div class="tools">${actions}</div></div>`;
+    } catch (e) { result.innerHTML = `<div class="card alertbar">${esc(e.message)}</div>`; }
+  };
+  $('#gate-lookup').onsubmit = e => { e.preventDefault(); lookup(idInput.value); };
+  $('#gate-scan').onclick = async () => {
+    if (!window.Html5Qrcode) return toast('QR scanner did not load. Check your internet connection.', 'err');
+    $('#gate-reader').hidden = false; $('#gate-stop').hidden = false;
+    gateScanner = new Html5Qrcode('gate-reader');
+    try {
+      await gateScanner.start({facingMode: 'environment'}, {fps: 10, qrbox: {width: 230, height: 230}},
+        async text => { await stopGateScanner(); idInput.value = text.trim(); await lookup(idInput.value); }, () => {});
+      gateScannerRunning = true;
+    } catch (e) {
+      await stopGateScanner(); $('#gate-reader').hidden = true; $('#gate-stop').hidden = true;
+      toast('Could not start the camera. Allow camera access and use the app over HTTPS.', 'err');
+      console.error('QR scanner failed to start:', e);
+    }
+  };
+  $('#gate-stop').onclick = async () => { await stopGateScanner(); $('#gate-reader').hidden = true; $('#gate-stop').hidden = true; };
+  result.onclick = e => {
+    const b = e.target.closest('[data-gate]'); if (!b) return;
+    run(b, async () => {
+      const direction = b.dataset.gate, gate = $('#gate-name').value.trim();
+      const d = await api('confirmGate', {movementId: b.dataset.movementId, direction, gate});
+      toast(direction === 'EXIT' ? 'Student exit recorded' : 'Student entry recorded after ' + dur(d.durationMin), 'ok');
+      await lookup(idInput.value);
+    });
+  };
+}
+
+/* ===== History ===== */
+const HCOLS = [['Date', m => m.IssueDate], ['Student ID', m => m.StudentID], ['Student', m => m.StudentName], ['Class', m => m.Class], ['Division', m => m.Division], ['Category', m => m.MovementType], ['Destination', m => m.Destination], ['Purpose', m => m.Purpose], ['Issued by', m => m.IssuedBy], ['Out', m => m.IssueTime], ['Expected return', m => m.ExpectedReturnTime], ['Actual return', m => m.ActualReturnTime], ['Minutes', m => m.DurationMin], ['Exit gate', m => m.GateExitGate], ['Exit confirmed', m => m.GateExitAt], ['Exit confirmed by', m => m.GateExitBy], ['Entry gate', m => m.GateEntryGate], ['Entry confirmed', m => m.GateEntryAt], ['Entry confirmed by', m => m.GateEntryBy], ['Status', m => m.DisplayStatus]];
+const filterForm = (id, extra = '') => `<form class="card filters" id="${id}"><label>From<input type="date" name="from"></label><label>To<input type="date" name="to"></label><label>Student<input name="q" placeholder="Name or ID"></label>${sel('class', 'Class', S.cfg.classes)}${sel('division', 'Division', S.cfg.divisions)}<label>Destination<input name="destination"></label>${sel('movementType', 'Category', S.cfg.types)}${sel('issuedBy', 'Staff', S.cfg.staff)}${sel('status', 'Status', ['Pending', 'Outside', 'Returned', 'Cancelled', 'Overdue'])}${extra}<button class="btn pri">Apply</button></form>`;
+const flt = f => Object.fromEntries([...new FormData(f)].filter(x => x[1]));
+async function vHist(el) {
+  const exp = S.user.role !== 'Security';
+  el.innerHTML = filterForm('hf', exp ? '<button type="button" class="btn" id="hx">Export CSV</button>' : '') + '<div class="card"><div id="ht"></div><div id="pg" class="pager"></div></div>';
+  const f = $('#hf'), load = async (page = 1) => { const r = await api('getMovements', Object.assign(flt(f), {page, pageSize: 25}), 'GET'); $('#ht').innerHTML = mvTable(r.items, {hist: 1}); pager($('#pg'), r, load); };
+  f.onsubmit = e => { e.preventDefault(); run($('.pri', f), () => load(1)); };
+  if (exp) $('#hx').onclick = e => run(e.target, async () => csv('movement-history', HCOLS, (await api('getReports', flt(f), 'GET')).rows));
+  await load();
+}
+
+/* ===== Students ===== */
+const admin = () => S.user.role === 'Admin';
+async function allStudents(f) { let p = 1, all = [], t = 1; while (all.length < t) { const r = await api('getStudents', Object.assign({}, f, {page: p++, pageSize: 100}), 'GET'); t = r.total; if (!r.items.length) break; all = all.concat(r.items); } return all; }
+async function vStudents(el) {
+  el.innerHTML = `<div class="card"><div class="tools"><input id="sq" placeholder="Search name or ID"><select id="sc"><option value="">All classes</option>${S.cfg.classes.map(c => `<option>${esc(c)}</option>`).join('')}</select>${admin() ? '<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="sa" style="width:auto;margin:0"> Include inactive</label><button class="btn pri" id="sadd">Add student</button><label class="btn" style="margin:0">Import CSV<input type="file" id="simp" accept=".csv" hidden></label>' : ''}<button class="btn" id="sx">Export CSV</button></div><div id="st"></div><div id="pg" class="pager"></div></div>`;
+  const F = () => ({q: $('#sq').value.trim(), class: $('#sc').value, all: admin() && $('#sa').checked ? '1' : ''});
+  const cols = [['ID', s => esc(s.StudentID)], ['Name', s => esc(s.FullName)], ['Class', s => esc(s.Class + ' ' + s.Division)], ['Roll', s => esc(s.RollNo)], ['Status', s => badge(s.Status)], ['Location', s => s.CurrentState === 'Outside' ? badge('Outside') : 'In class']]
+    .concat(admin() ? [['Guardian contact', s => esc(s.GuardianContact)]] : [])
+    .concat([['', s => `<button class="btn sm" data-qr="${esc(s.StudentID)}">QR</button> <button class="btn sm" data-h="${esc(s.StudentID)}">History</button>` + (admin() ? ` <button class="btn sm" data-e="${esc(s.StudentID)}">Edit</button>` + (s.Status === 'Active' ? ` <button class="btn sm bad" data-d="${esc(s.StudentID)}">Deactivate</button>` : '') : '')]]);
+  let items = []; const load = async (page = 1) => { const r = await api('getStudents', Object.assign(F(), {page, pageSize: 25}), 'GET'); items = r.items; $('#st').innerHTML = table(cols, items); pager($('#pg'), r, load); };
+  let tmr; $('#sq').oninput = () => { clearTimeout(tmr); tmr = setTimeout(() => load().catch(x => toast(x.message, 'err')), 300); };
+  $('#sc').onchange = () => load(); if (admin()) $('#sa').onchange = () => load();
+  $('#sx').onclick = e => run(e.target, async () => csv('students', [['Student ID', s => s.StudentID], ['Name', s => s.FullName], ['Class', s => s.Class], ['Division', s => s.Division], ['Roll', s => s.RollNo], ['Gender', s => s.Gender], ['Status', s => s.Status]].concat(admin() ? [['Guardian contact', s => s.GuardianContact]] : []), await allStudents(F())));
+  const form = s => { s = s || {}; return `<label>Student ID<input name="studentId" value="${esc(s.StudentID)}" ${s.StudentID ? 'readonly' : 'required'}></label><label>Full name<input name="fullName" value="${esc(s.FullName)}" required></label><div class="row3"><label>Class<input name="class" value="${esc(s.Class)}" required></label><label>Division<input name="division" value="${esc(s.Division)}" required></label><label>Roll number<input name="rollNo" value="${esc(s.RollNo)}"></label></div><div class="row3"><label>Gender<select name="gender">${['', 'Female', 'Male', 'Other'].map(g => `<option ${g === s.Gender ? 'selected' : ''}>${g}</option>`).join('')}</select></label><label>Guardian contact<input name="guardianContact" value="${esc(s.GuardianContact)}"></label>${s.StudentID ? `<label>Status<select name="status">${['Active', 'Inactive'].map(g => `<option ${g === s.Status ? 'selected' : ''}>${g}</option>`).join('')}</select></label>` : ''}</div>`; };
+  const after = async () => {
+    try { S.cfg = await api('getSettings', {}, 'GET'); }
+    catch (x) { toast('Saved, but settings could not refresh: ' + x.message, 'err'); }
+    try { await load(); }
+    catch (x) { toast('Saved, but the student list could not refresh: ' + x.message, 'err'); }
+  };
+  if (admin()) {
+    $('#sadd').onclick = () => modal('Add student', form(), async d => { await api('createStudent', d); toast('Student added', 'ok'); after(); });
+    $('#simp').onchange = async e => { const file = e.target.files[0]; if (!file) return; let lines;
+      try { lines = parseCsv(await file.text()); } catch (x) { toast(x.message || 'Could not read the CSV file.', 'err'); e.target.value = ''; return; }
+      if (!lines.length) { toast('The CSV file contains no student records.', 'err'); e.target.value = ''; return; }
+      if (/^student/i.test(lines[0][0] || '')) lines.shift(); if (!lines.length || !(await confirmDlg('Import ' + lines.length + ' students? Columns: ID, name, class, division, roll, gender, guardian contact.', 'Import'))) { e.target.value = ''; return; }
+      let ok = 0, bad = []; for (const l of lines) { try { await api('createStudent', {studentId: l[0], fullName: l[1], class: l[2], division: l[3], rollNo: l[4], gender: l[5], guardianContact: l[6]}); ok++; } catch (x) { bad.push(l[0] + ': ' + x.message); } }
+      e.target.value = ''; modal('Import finished', `<p>${ok} added, ${bad.length} skipped.</p>${bad.length ? `<p class="muted">${bad.slice(0, 10).map(esc).join('<br>')}</p>` : ''}`); after(); };
+  }
+  $('#st').onclick = async e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.qr) {
+      const student = items.find(s => s.StudentID === b.dataset.qr);
+      if (!window.QRCode) return toast('QR generator did not load. Check your internet connection.', 'err');
+      modal('Student identification QR', `<p>${esc(student.FullName)} · ${esc(student.StudentID)}</p><div id="qr-canvas"></div><a id="qr-download" class="btn" download="student-${esc(student.StudentID)}.png">Download QR</a>`);
+      try {
+        new QRCode($('#qr-canvas'), {text: student.StudentID, width: 240, height: 240, correctLevel: QRCode.CorrectLevel.M});
+        const canvas = $('canvas', $('#qr-canvas')), image = $('img', $('#qr-canvas'));
+        $('#qr-download').href = canvas ? canvas.toDataURL('image/png') : image ? image.src : '';
+      } catch (error) { toast('Could not generate the student QR code.', 'err'); }
+      return;
+    }
+    if (b.dataset.h) { const r = await api('getMovementHistory', {studentId: b.dataset.h, pageSize: 50}, 'GET'); modal('Movement history: ' + b.dataset.h, mvTable(r.items, {hist: 1})); }
+    if (b.dataset.e) modal('Edit student', form(items.find(s => s.StudentID === b.dataset.e)), async d => { await api('updateStudent', d); toast('Student updated', 'ok'); after(); });
+    if (b.dataset.d && await confirmDlg('Deactivate student ' + b.dataset.d + '? Their movement history is kept.', 'Deactivate')) run(b, async () => { await api('deactivateStudent', {studentId: b.dataset.d}); toast('Student deactivated', 'ok'); await load(); }); };
+  await load();
+}
+
+/* ===== Reports ===== */
+async function vReports(el) {
+  el.innerHTML = `<form class="card filters" id="rf"><label>Period<select id="rp"><option value="0">Daily (today)</option><option value="6">Weekly (last 7 days)</option><option value="m">Monthly (this month)</option><option value="c">Custom range</option></select></label><label>From<input type="date" name="from"></label><label>To<input type="date" name="to"></label><label>Report by<select name="groupBy"><option value="IssueDate">Day</option><option value="StudentID">Student</option><option value="Class">Class</option><option value="IssuedBy">Staff</option><option value="Destination">Destination</option><option value="Status">Status</option></select></label>${sel('class', 'Class', S.cfg.classes)}${sel('status', 'Status', ['Outside', 'Returned', 'Cancelled', 'Overdue'])}<button class="btn pri">Run report</button></form><div id="ro"></div>`;
+  let charts = [];
+  const f = $('#rf'), setP = () => { const v = $('#rp').value, n = new Date(); if (v === 'c') return; const s = new Date(n); if (v === 'm') s.setDate(1); else s.setDate(n.getDate() - +v); f.from.value = ymd(s); f.to.value = ymd(n); };
+  $('#rp').onchange = setP; setP();
+  const go = async () => { const p = flt(f); delete p.q; const r = await api('getReports', p, 'GET'), s = r.summary;
+    charts.forEach(c => c.destroy()); charts = [];
+    const a = r.analytics || {daily: [], destinations: [], classes: [], hourly: []};
+    $('#ro').innerHTML = `<div class="printhead">${esc(COLLEGE)}<br>Student Movement Report</div><div class="kpis">${[['Movements', s.total], ['Returned', s.returned], ['Late or overdue', s.late + ' (' + s.lateRatePercent + '%)'], ['Average duration', dur(s.avgMinutes)], ['Median duration', dur(s.medianMinutes)], ['Longest duration', dur(s.longestMinutes)], ['Total returned time', dur(s.totalDurationMinutes)]].map(c => `<div class="card kpi"><span>${c[0]}</span><b>${c[1]}</b></div>`).join('')}</div>
+      <div class="grid2"><div class="card"><h3>Movement trend</h3><canvas id="trend-chart" height="130"></canvas></div><div class="card"><h3>Top destinations</h3><canvas id="destination-chart" height="130"></canvas></div></div>
+      <div class="grid2"><div class="card"><h3>Top classes</h3><canvas id="class-chart" height="130"></canvas></div><div class="card"><h3>Movements by hour</h3><canvas id="hour-chart" height="130"></canvas></div></div>
+      <div class="card"><div class="tools noprint"><button class="btn" id="rx">Export CSV</button><button class="btn" id="rpr">Print or save as PDF</button></div><h3>Summary: ${esc($('[name=groupBy] option:checked', f).textContent)}, ${esc(f.from.value)} to ${esc(f.to.value)}</h3>${table([['Group', g => esc(g.key)], ['Movements', g => g.count], ['Late or overdue', g => g.late], ['Average minutes', g => g.avgMinutes]], r.groups)}</div><div class="card"><h3>Details${r.rows.length >= 2000 ? ' (first 2000)' : ''}</h3>${mvTable(r.rows, {hist: 1})}</div>`;
+    if (window.Chart) {
+      charts.push(new Chart($('#trend-chart'), {type: 'line', data: {labels: a.daily.map(x => x.key), datasets: [{label: 'Movements', data: a.daily.map(x => x.count), borderColor: '#c99a2e', backgroundColor: 'rgba(201,154,46,.18)', fill: true, tension: .25}]}, options: {responsive: true, plugins: {legend: {display: false}}, scales: {y: {beginAtZero: true, ticks: {precision: 0}}}}}));
+      charts.push(new Chart($('#destination-chart'), {type: 'bar', data: {labels: a.destinations.map(x => x.key), datasets: [{label: 'Movements', data: a.destinations.map(x => x.count), backgroundColor: '#c99a2e'}]}, options: {indexAxis: 'y', responsive: true, plugins: {legend: {display: false}}, scales: {x: {beginAtZero: true, ticks: {precision: 0}}}}}));
+      charts.push(new Chart($('#class-chart'), {type: 'bar', data: {labels: a.classes.map(x => x.key), datasets: [{label: 'Movements', data: a.classes.map(x => x.count), backgroundColor: '#c99a2e'}]}, options: {indexAxis: 'y', responsive: true, plugins: {legend: {display: false}}, scales: {x: {beginAtZero: true, ticks: {precision: 0}}}}}));
+      charts.push(new Chart($('#hour-chart'), {type: 'bar', data: {labels: a.hourly.map((_, i) => i + ':00'), datasets: [{label: 'Movements', data: a.hourly, backgroundColor: '#c99a2e'}]}, options: {responsive: true, plugins: {legend: {display: false}}, scales: {y: {beginAtZero: true, ticks: {precision: 0}}}}}));
+    }
+    $('#rx').onclick = () => csv('movement-report', HCOLS, r.rows); $('#rpr').onclick = () => print(); };
+  f.onsubmit = e => { e.preventDefault(); run($('.pri', f), go); }; await go();
+}
+
+/* ===== Users ===== */
+async function vUsers(el) {
+  const users = await api('getUsers', {}, 'GET');
+  el.innerHTML = `<div class="card"><div class="tools"><button class="btn pri" id="ua">Add user</button></div>${table([['Name', u => esc(u.fullName)], ['Username', u => esc(u.username)], ['Role', u => esc(u.role)], ['Status', u => badge(u.status)], ['Last sign-in', u => u.lastLogin ? new Date(u.lastLogin).toLocaleString() : 'Never'], ['', u => `<button class="btn sm" data-e="${u.userId}">Edit</button> <button class="btn sm" data-r="${u.userId}">Reset password</button>`]], users)}</div>`;
+  const pw = (t, p) => setTimeout(() => modal(t, `<p>Temporary password (shown once):</p><div class="mono">${esc(p)}</div><p class="muted">Share it securely. Active sessions for this account were ended.</p>`), 0);
+  const roles = r => ['Admin', 'Teacher', 'Security'].map(x => `<option ${x === r ? 'selected' : ''}>${x}</option>`).join('');
+  $('#ua').onclick = () => modal('Add user', `<label>Full name<input name="fullName" required></label><label>Username<input name="username" required pattern="[A-Za-z0-9._-]{3,40}"></label><label>Role<select name="role">${roles()}</select></label>`, async d => { const r = await api('createUser', d); pw('Account created', r.tempPassword); render(); });
+  el.onclick = async e => { const b = e.target.closest('button[data-e],button[data-r]'); if (!b) return;
+    if (b.dataset.e) { const u = users.find(x => x.userId === b.dataset.e); modal('Edit user', `<input type="hidden" name="userId" value="${u.userId}"><label>Full name<input name="fullName" value="${esc(u.fullName)}" required></label><label>Role<select name="role">${roles(u.role)}</select></label><label>Status<select name="status">${['Active', 'Inactive'].map(x => `<option ${x === u.status ? 'selected' : ''}>${x}</option>`).join('')}</select></label>`, async d => { await api('updateUser', d); toast('User updated', 'ok'); render(); }); }
+    else if (await confirmDlg('Reset the password for this user?', 'Reset')) run(b, async () => { const r = await api('resetPassword', {userId: b.dataset.r}); pw('Password reset', r.tempPassword); }); };
+}
+const VIEWS = {dashboard: vDash, new: vNew, live: vLive, gate: vGate, history: vHist, students: vStudents, reports: vReports, users: vUsers};
+
+/* ===== Boot ===== */
+const isLocal = location.protocol === 'file:';
+if (location.protocol === 'http:' || location.protocol === 'https:') {
+  const mf = document.createElement('link');
+  mf.rel = 'manifest'; mf.href = './manifest.webmanifest';
+  document.head.append(mf);
+}
+if (isLocal || !isSecureContext) {
+  $('#hosting-warning').hidden = false;
+  $('#hosting-warning').textContent = isLocal
+    ? 'Running from a local file: sign-in works, but camera scanning and install/offline features need the deployed HTTPS app.'
+    : 'Use the deployed HTTPS app for camera scanning and installable PWA features.';
+}
+if (S.token) start().catch(e => signOut(e.message));
+else $('#login').hidden = false;
+
+</script>
 </body>
 </html>
